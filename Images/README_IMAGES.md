@@ -13,15 +13,15 @@ This folder keeps, for the long term, the images the repo's documentation uses: 
 
 Name each image after where it is used, so its name points to its document (Sean Brennan, 2026-12-14, VDClass L024: "Ideally, the image name should directly point to its usage"):
 
-- **For a document:** `<DocTopic>_<what>.<ext>`, where `<DocTopic>` is the document's name without `Documentation_<Repo>_`. Example: `Documents/Documentation_Templates_DemoExplanation_findHalfway.md` uses `DemoExplanation_findHalfway_lastPanel.png`.
-- **For the README:** named after the function it shows, for example `fcn_Templates_calculatePathLength.png`.
+- **For a document:** `<DocTopic>_<what>.<ext>`, where `<DocTopic>` is the document's name without `Documentation_<Repo>_`. Example: `Documents/Documentation_Timespace_DemoExplanation_movingWall.md` uses `DemoExplanation_movingWall_lastPanel.png`.
+- **For the README:** named after the function it shows, for example `fcn_Timespace_makeFacetsFromVerts.png`, or the study.
 - **Never** a work-item number (W031, T002) in the name, above all not at its start: those numbers are reset or run past 600, and the name then no longer says what the image is for.
 
 ## Linking and size
 
 Link an image by a relative path from the document, for example:
 
-    ![The halfway point on the path](../Images/DemoExplanation_findHalfway_lastPanel.png)
+    ![The wall as a shape, and a route past it](../Images/DemoExplanation_movingWall_lastPanel.png)
 
 GitHub and the Claude app's file pane show these images; VS Code's preview shows them only when the repo folder is open. Keep each image small (a PNG of a figure, or a short GIF) and commit it with the document. Every file must stay under the repo's 20 MB limit; anything larger goes to `LargeData/`, which is never committed.
 

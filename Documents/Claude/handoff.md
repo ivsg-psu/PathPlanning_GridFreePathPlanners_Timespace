@@ -1,12 +1,14 @@
-# Handoff — 2026-12-24 21:16 ET
-Was doing: release Templates_2026_12_24b (template v1.10: W052, W054, W055), ready for Sean's merge (MRG006, D040). Sean's other items of 20:59 are done or waiting: see the cards.
-Files touched (uncommitted): none after this commit. Branch `claude/2026-12-24-records`.
-Running now: nothing.
-Next step: when Sean says it is merged and published, `git fetch origin`, check that the release is the latest and holds the tested content, then add Done and Check lines to five receipts: VDClass W060, AStar W015, Greedy W007, Dijkstra W008, Dijkstra W014. Close W052, W054, W055. Start a new branch from `origin/main`.
-Open questions: none.
-Waiting on the user: the merge and release (MRG006), T006 (title and color bar on screen), T007 (the OneDrive warning).
-Waiting on other repos: the kit, W053 (Taken as its W114) and W057 (a hook that refuses commits on `main`); DebugTools, W056 (a count of failed tests in the release check).
-Gotchas found this session: until DebugTools answers W056, read the release check's whole printout for "Failure Summary": it ends the same way when a test failed. A measured gap to a text's box is not a gap to the text: look at a picture too. Two Bash calls sent together can run one after the other, so they are no load on each other. MATLAB's default figure size follows the screen, so a test that depends on size sets its own.
-Not checked: the cloud-folder warning on a Mac. What slows the processor now and then (W060), and which screen MATLAB saw at 703 x 423 (W059).
-Commit message ready: none pending (all committed).
-Context not carried over: none.
+# Handoff — 2026-12-27
+State: everything planned is in the first release, Timespace_2026_12_27. Ready to shut down: no open card, bug, test or question.
+For the next session: check once that the release Timespace_2026_12_27 exists (`gh release list --limit 3`); if not, the merge or release did not happen, and W004 is open again.
+Branch: the work was on claude/2026-12-26-kit-add; new work starts a new branch from origin/main.
+Where the code came from: BoundedAStar, branch claude/2026-12-26-after-release, commit dd374e3: functions from Functions/ToVisibility3D/, studies from Studies/, two maps from Test_Fixtures/, nine pictures from Images/.
+Files touched (uncommitted): none
+Running now: nothing
+Next step: none planned. BoundedAStar's session switches to this release (its W031; REQ_Timespace_W003 tells it about the nine faults).
+Open questions: none
+Waiting on the user: none
+Gotchas: the studies need VGraph (Studies/README.md says how to get it); the release check runs each test section alone (L001).
+Evidence for the release: Documents/Claude/release_Timespace_2026_12_27.md
+Commit message ready: none
+Context not carried over: Claude's scripts for the comparisons are in the work folder Project_Timespace\scratch, with VGraph installed in its folder vgraphInstall (354 MB).

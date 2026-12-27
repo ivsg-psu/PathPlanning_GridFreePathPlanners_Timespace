@@ -1,70 +1,63 @@
-# Templates   (project code TMPLT)
-<!-- Kit v0.9 (DRAFT), roles per KIT-D029. Made from Claude_BrennanStarterKit profiles: core, matlab on 2026-12-06. Fill in every <...>; delete sections that don't apply. Keep under ~100 lines: this file loads in every session in this repo. -->
+# Timespace   (project code TMSPC)
+<!-- Kit v0.9 (DRAFT), roles per KIT-D029. Made from Claude_BrennanStarterKit profiles: core, matlab on 2026-12-26. Fill in every <...>; delete sections that don't apply. Keep under ~100 lines: this file loads in every session in this repo. -->
 
-**Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): merges into main, approves exceptions, deletions and copies between repos. In this repo Claude creates its own claude/ branches (D004). Skills say "the repo owner" and mean this person. -->
+**Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): reviews and merges into main (in branch mode Claude makes its own claude/ branches, KIT-D053; in owner-commits mode the owner makes them), approves exceptions, deletions and copies between repos. Skills say "the repo owner" and mean this person. -->
 
-**Session marker: 📋 Templates**   <!-- One icon per project, from the list in the kit README; no two projects share one (KIT-D022). Every message starts with it, then the time. A second session on this project at the same time adds its role: 📋 Templates·UI. -->
+**Session marker: ⏳ Timespace**   <!-- One icon per project, from the list in the kit README; no two projects share one (KIT-D022). Every message starts with it, then the time. A second session on this project at the same time adds its role: ⏳ Timespace·UI. -->
 
 **This file and `Documents/Claude/` are this project's rules and record.** Nothing else holds project rules (no copies in a Claude app project, no stray how-we-work files). If another document disagrees with this one, say so to the user.
 
-## Never open   <!-- KIT-D042. Files and folders Claude must never read, search, copy or check, even when asked indirectly. Each line here ALSO gets deny rules in .claude/settings.json, so Claude Code enforces it: "Read(/<path>)" and "Edit(/<path>)" (a single leading / means "from the repo root"; use /<folder>/** for a whole folder). The deny rules stop Claude's file tools and common shell reads (cat, type); the rule in the global CLAUDE.md covers everything else (scripts, MATLAB). Delete this section only if the repo has no such files. -->
-- (none: a public template repo; D005)
+## Never open   <!-- KIT-D042. Files and folders Claude must never read, search, copy or check, even when asked indirectly. Each line here ALSO gets deny rules in .claude/settings.json, so Claude Code enforces it: "Read(/<path>)", "Edit(/<path>)" and "Bash(*<distinctive part of the name>*)" (a single leading / means "from the repo root"; use /<folder>/** for a whole folder). Never "//C:/...": with the colon it matches nothing (sandbox test 2026-12-07). The Read rule stops Claude's file tools and cat; only the Bash rule stops Windows type and Get-Content; the rule in the global CLAUDE.md covers everything else (scripts, MATLAB, wildcard names). Delete this section only if the repo has no such files. -->
+- (none: Sean Brennan, 2026-12-26, Q001 A)
 
 ## Git
-- **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json; .claude/settings.owner-commits.json is the kit's copy of the "owner commits" version. add_kit_to_repo.ps1 -GitMode owner already used it; to switch to owner commits later, the repo owner copies it over settings.json. Details: skill git-workflow. -->
-- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) This repo has no `LargeData/` (the template only shows the folder in `.gitignore`), so there is nothing to back up.
-- Claude creates its own `claude/<date>-<topic>` branches from `origin/main`, with `--no-track` (D004, L004), commits and pushes them; Sean merges (D003).
-- Bookkeeping only (records in `Documents/Claude/`, no significant code): commit on the current `claude/` branch and do not ask Sean to merge; it goes in with the next code work (L002).
+- GitHub: ivsg-psu/PathPlanning_GridFreePathPlanners_Timespace
+- **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json. To switch modes, the repo owner runs the kit's update_repo_kit.ps1 -GitMode branch (or owner): it changes this line and the settings together, keeping the repo's own rules. Details: skill git-workflow. -->
+- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) No `LargeData/` folder yet.
 
 ## Purpose
-The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs with no libraries, and its functions pass their tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
+Makes moving obstacles into solid shapes in x, y and time, so that a planner can find a path past them, for IVSG's path planners. (from the request REQ_BoundedAStar_W031, 2026-12-26)
+State: seven functions, one demo and four studies; first release Timespace_2026_12_27. (from README.md, "Release notes")
 
 ## Start here
-- State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (handoff and queue are printed at session start by the hook in `.claude/settings.json`).
-- Paths on this computer (where this repo is, Claude's work folder `Project_Templates`, GitHub Desktop's git, MATLAB version): `CLAUDE.local.md`, one per computer, not committed. If it is missing, ask the user and create it from the kit's template.
-- Design and reference docs: `Documents/Documentation_Templates_<topic>.md`.
+- State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
+- Paths on this computer (where this repo is, Claude's work folder `Project_Timespace`, git, MATLAB version): `CLAUDE.local.md`, one per computer, not committed. If it is missing, ask the user and create it from the kit's template.
+- Design and reference docs: `Documents/Documentation_Timespace_<topic>.md`.
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: `script_demo_Templates` from the repo root (since bootstrap v1.6 it installs nothing: `dependencies.json` is `[]`; it opens the figure menu). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_testBootstrapV18network` (same folder; `claudeRun_firstRunTemplates` is from before v1.6 and no longer applies).
-- Tests: each function's `script_test_fcn_Templates_<verbNoun>` (calculatePathLength, demoPanels, demoMenu, demoIcon). Hidden, in `<Project_Templates>\scratch`: `claudeRun_testDemoScriptsTemplates` (the main demo, the figure menu driven by `MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES`); `claudeRun_testPanelDemosTemplates` (every demo, every step); `claudeRun_testDemoPanelsTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoIconTemplates` (the three demo helpers, Functions only on the path); `claudeRun_testBootstrapV18` (bootstrap v1.8: a copy with `[]` and no Installer installs nothing; the start-up line for six lists; the cloud-folder check and the running folder) and `claudeRun_testBootstrapV18network` (a copy listing DebugTools installs it); `claudeRun_testFunctionTemplateV11` (the example function and its test); `claudeRun_demoPicturesTemplates` (redraws the explanation files' pictures in `Images/`). Older bootstrap tests (`...V13` to `...V17`) check strings of their own versions and no longer apply.
-- Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
+- Demo: run `script_demo_Timespace.m` in the repo's root folder; it sets the path and opens a menu of demos. (from script_demo_Timespace.m)
+- One test: after the demo has set the path, run `script_test_fcn_Timespace_<name>`. (from README.md, "General Usage")
+- All tests: the demo's section "Check if repo is ready for release", switched off by `if 1==0`; it downloads DebugTools first. The ten test scripts take about 2 minutes, `demoPanels` most of it. (from script_demo_Timespace.m; timed 2026-12-26)
+- Claude runs MATLAB hidden, by `matlab -batch` (skill `matlab-from-claude` §4).
 
 ## Layout (only what differs from the profile's standard)
-- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_23c, copied in by the installer on 2026-12-24). Never edited here; the installer also copies itself in at each install.
-- `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
-- `dependencies.json` (root): the repo's direct dependencies; `[]` here, so since bootstrap v1.6 nothing is installed and there is no `Utilities/` (the release check installs DebugTools on demand). A repo with libraries: `Documents/Documentation_Templates_Dependencies.md`.
-- `Functions/fcn_Templates_demoPanels.m`, `_demoMenu.m`, `_demoIcon.m`: the demo navigator, menu and icons (template v1.6); copied into other repos renamed `fcn_<Repo>_...`. Rules: `Documents/Documentation_Templates_DemoScripts.md`; one `Documentation_Templates_DemoExplanation_<topic>.md` per demo.
-- `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.
-- `Images/`: README images (`README_IMAGES.md` only for now).
+- Studies: research scripts that plan routes past moving obstacles; on the path, not function tests. (from Studies/README.md)
 
 ## Single sources ("one list in one place")
-- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.8). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
-- A repo's own settings: the demo's two "EDIT HERE" sections. Its dependencies: `dependencies.json`.
-- Template versions: the `IVSG template: <kind> vX.Y (date)` line in each template file.
+- The demos in the menu: `demoList` in the main demo script, its EDIT HERE block. (from script_demo_Timespace.m)
+- The libraries this repo needs: `dependencies.json`. What only the studies need: `Studies/README.md`. (from script_demo_Timespace.m, Studies/README.md)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
-- Units: none fixed (the example function's paths are unitless).
-- A change to the template is a change to hundreds of repos: every bootstrap change gets a new version number, a test that needs no network, an end-to-end demo run and a first run from an empty `Utilities` before it is merged.
-- Requests between repos (KIT-D052, skill `change-requests`): other repos ask for template changes with `REQ_<Repo>_<W>.md` files in this repo's mailbox, `%USERPROFILE%\Desktop\Claude\Requests\Templates\`, listed by the start-up hook; each becomes a W-item and gets a receipt. Templates' own requests go to the receiver's mailbox there (the kit's: `_Kit`). Never into another repo's folders.
+- Any units, as long as all inputs agree; plots name none (Sean, D003).
+- Optional inputs work by position and by name (Sean, D003).
+- A point is x, y, t (time is the third axis); a corner of an obstacle has its number in a fourth column, the same number at every time. (from `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons.m`:36-38, in BoundedAStar)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Requests to it go to its mailbox in `%USERPROFILE%\Desktop\Claude\Requests\` (named as its folder on disk; KIT-D052). Its path on this computer is not yet in `CLAUDE.local.md`.
-- Every IVSG MATLAB repo: copies the bootstrap block and layout from here; each moves to a new version in its own session.
-- Laps (`ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps`): the full worked example of the template.
-- The kit (Claude_BrennanStarterKit): skills `matlab-ivsg-style` and `repo-migration` describe this template and must match it (W007).
+- BoundedAStar (read only from here): where the seven functions come from. Its studies call them, so it installs this repo's releases later. (from REQ_BoundedAStar_W031)
+- VGraph (VGraph_v2026_12_26 or newer): has `fcn_VGraph_3dGraphGlobal`, which the four studies call. It is not in `dependencies.json`, since only the studies need it. (from Studies/README.md)
+- MapGen: makes maps of obstacles that these functions take. Not needed here (Sean, D003).
 
 ## Glossary
-- Bootstrap: the install block at the end of every repo's demo script (IVSG BOOTSTRAP vX.Y).
-- `Utilities/`: where libraries are installed, one folder per release (`DebugTools_2026_12_05`); never committed.
-- Release folder date: newest is picked by the date in the name (a letter after it, `2026_12_04b`, is newer), never by alphabetical order.
+- timespace: the space of x, y and time; a moving flat obstacle is a solid shape in it. (from BoundedAStar's README3D.md)
+- polytope: an obstacle, held as its corners. (from BoundedAStar's README3D.md)
+- facet: one face of the solid shape: a "flat" (the obstacle at one time) or a "side" (one edge of it moving between two times). (from `fcn_BoundedAStar_makeFacetsFromVerts.m`:35-36, in BoundedAStar)
+- surfel: a triangle, nine numbers x1 y1 t1 x2 y2 t2 x3 y3 t3; facets are cut into these. (from `fcn_BoundedAStar_makeTriangularSurfelsFromFacets.m`:36-39, in BoundedAStar)
 
 ## Gotchas
-- The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
-- Keep these headings in the main demo exactly: `%% IVSG BOOTSTRAP ... BEGIN`, `%% IVSG BOOTSTRAP ... END` and `%% Check if repo is ready for release`. DebugTools' release check finds by them the parts it leaves out when it looks for unlisted DebugTools calls (DebugTools_2026_12_23, W047).
-- `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
-- New `claude/` branches: as in skill `git-workflow` §3 step 1 (`git switch --no-track -c …`, KIT-D053). Found here first: without `--no-track` a Push from GitHub Desktop goes straight to `main` (2026-12-06 14:52, L004).
-- GitHub Desktop and Claude share this checkout, so the branch can change while Claude works. Right before every commit, run `git branch --show-current` on its own and commit only if it answers a `claude/` branch (2026-12-23, L012: a records commit landed on local `main`).
-- The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
-- Times in messages, the git log and commit-file names: read the clock before writing them. Within 5 minutes of the true time is good enough and needs no slip report: the times are for ordering messages against other sessions' work and for pointing back to a message (L003). Off by more: correct it and say so.
+- A demo run from the menu saves `Data/answersSoFar_Timespace_demo.mat` (git-ignored). (from script_demo_Timespace.m, Functions/fcn_Timespace_demoMenu.m)
+- The release check runs each test section alone, so each defines the variables it uses (L001). (from Documents/Claude/work_queue.md)
+- The release check, and any demo run once `dependencies.json` lists a library, downloads into `Utilities/` and can replace `Installer/fcn_DebugTools_autoInstallRepos.m`. (from script_demo_Timespace.m, Installer/fcn_DebugTools_autoInstallRepos.m:1261, :1625)
+- `Data/baseline_BoundedAStar_2026_12_26.mat` is a record of the old results, faults included: never remake it to make a test pass. (from Data/README_DATA.md)
+- `fcn_INTERNAL_clearUtilitiesFromPathAndFolders` deletes `Utilities/`; its call is switched off by `if 1==0`. (from script_demo_Timespace.m)

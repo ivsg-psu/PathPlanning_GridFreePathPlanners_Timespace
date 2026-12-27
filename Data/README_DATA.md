@@ -1,45 +1,46 @@
 # README_DATA.md
-Last update:  2026-11-29 by S. Brennan
+Last update:  2026-12-26 by S. Brennan (drafted with Claude)
 
 IVSG template: README_DATA v1.0 (2026-11-29)
 
-This readme is based on the IVSG README template in the repository: Errata_Tutorials_ReadmeTemplate. The goal of a readme is to guide users by providing information on how to get started, installations, Help and other information about your project. In IVSG, we typically edit markdown files (such as README.md) in Visual Code Studio (vscode) because it allows preview of the markdown. To see the preview in vscode, you can right-click on the editor Tab and select Open Preview (Ctrl+Shift+V) or use the Command Palette (Ctrl+Shift+P) to run the Markdown: Open Preview to the Side command (Ctrl+K V). In general, opening the preview to the side is easier to edit (Ctrl+K V).
-
 ## Description
 
-Explain what data exists in this area. Your description should explain concisely - in one paragraph - the reasons for the data: what does it contain? why was it saved? who created it? Which codes or methods created the data? when? how is it typically used? when was it last updated? what are the major releases of the data? 
+| File | What it holds | Used by |
+|---|---|---|
+| `baseline_BoundedAStar_2026_12_26.mat` (29 KB) | what the timespace functions gave in BoundedAStar, before they moved here and before any fault was fixed | test case 20001 of the test scripts of `makePolyhedraFromPolygons`, `makeFacetsFromVerts`, `makeSurfelsFromFacets`, `interpolatePolytopesInTime` and `interpolateRouteInTime` |
+| `shrunk_polytopes.mat` (5 KB) | a map of 20 flat obstacles, `shrunk_polytopes`, made with MapGen (Steve Harnett, 2023) | the studies obstacleField and goalSortingHeuristic |
+| `threadpulling_polytopes.mat` (16 KB) | the same 20 obstacles in motion, `time_space_polytopes`, with their faces | the study threadpulling |
 
-For lengthy explanations, use the wiki feature and link to it here at the bottom of the description.
+The last two are unchanged copies from BoundedAStar's `Test_Fixtures/`. The map was made with these lines (from the studies' comments; not run again):
 
----
+```matlab
+tiled_polytopes = fcn_MapGen_haltonVoronoiTiling([1,20],[1 1]);
+shrunk_polytopes = fcn_MapGen_polytopesShrinkToRadius(tiled_polytopes, 0.05, 0.002, 0.0001);
+```
 
-## Getting Started
+The baseline file is a record: do not change it. Where a function gives something else on purpose now, its test says so and names the bug (B001, B005).
 
-* Which file should someone start with to see how the data is used?
+## How the baseline file was made
 
-### Dependencies
+On 2026-12-26, with MATLAB R2025b, by the untouched copies of the functions (this repo's commit `ed45346`; BoundedAStar's branch `claude/2026-12-26-after-release`, commit `dd374e3`).
 
-* Codes which use this data?
-* Other data that must be installed?
-* Other codes that are needed to use the data?
+* `map`: 10 obstacles with the fields `xv` and `yv`, from the MapGen library (release `MapGenClass_v2026_12_26`):
 
-### Installing
+  ```matlab
+  polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [1 25],[], ([100 100]), (-1));
+  trimmed   = fcn_MapGen_polytopesDeleteByAABB(polytopes, [0.1 0.1 99.9 99.9], (-1));
+  shrunk    = fcn_MapGen_polytopesShrinkEvenly(trimmed, 2.5, (-1));
+  ```
 
-* The install instructios area should note:
+* `results`: a structure, one field per call:
 
-1. what type and version of software is needed? (MATLAB 2021a, ROS Kinetic, Ubuntu 20.04LTS, Windows 11?)
-2. what file to read first?
-3. what code to execute first?
-4. how does one know that the installation worked after unning the code?
-
-* Hopefully, this information is on the main README.md for your code repo.
-
-### Executing program
-* This area should explain how to run the code to see and confirm the data's integrity.
-
----
-## Help
-
-### Documentation
-
-- Tell the user where in the documentation to find information on how to use the data.
+  | Fields | Function | Inputs |
+  |---|---|---|
+  | `polyMoved` | makePolyhedra | `map`, 0.15, 20, after `rng(0)` |
+  | `polyMovedFast` | makePolyhedra | `map(1:4)`, 7, 3, after `rng(3)` |
+  | `polyStill` | makePolyhedra | `map`, 0, 20, after `rng(5)` |
+  | `facetsMap`, `facetsWall`, `facetsTriangle` | makeFacets | `polyMoved`; a wall; a triangle at three times (their corners are in the field `vertices`) |
+  | `surfelsMap`, `surfelsWall`, `surfelsTriangle` | makeSurfels | the three above |
+  | `denseMap`, `denseWall`, `denseTriangle`, `denseWallUneven` and the same names with `Poly` | interpolatePolytopesInTime, outputs 1 and 2 | time steps 5, 2, 0.5, and 3 for the wall again |
+  | `routeInTime`, `routeInTimeIDs`, `routeInTimeUneven` | interpolateRouteInTime | the route of its demo case; time steps 1, 0.25 (with a column of point numbers) and 7 |
+  | `routeSpatially`, `routeSpatiallyCoarse` | interpolateRouteSpatially | the route of its demo case; spacings 0.25 and 0.4 |
