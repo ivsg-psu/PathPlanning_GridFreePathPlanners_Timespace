@@ -26,6 +26,8 @@
 %
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+% - Numbers and axes are in meters and seconds (Sean asked for units in
+%   % another repo's demo)
 
 % TO-DO:
 %
@@ -61,8 +63,10 @@ else
 end
 
 %% The work: every result the panels show, computed first
+% This demo is in meters and seconds. (The functions take any units, as
+% long as all inputs agree.)
 % The wall, one row per corner per time: x, y, time and corner number. It
-% moves by 2 in y from time 0 to time 10
+% moves by 2 m in y from 0 s to 10 s
 clear timeSpacePolytopes
 timeSpacePolytopes(1).vertices = [4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4];
 
@@ -92,15 +96,15 @@ drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sce
 panels = [ ...
 	fcn_INTERNAL_makePanel({'Panel 1 (goal): turn a wall that moves into a shape that stands still, so that a route past it can be planned'}, ...
 	1, secondsPerStep, drawStage(1)); ...
-	fcn_INTERNAL_makePanel({'Panel 2 (setup): the wall moves by 2 in y from time 0 to time 10; seen from above, its places overlap'}, ...
+	fcn_INTERNAL_makePanel({'Panel 2 (setup): the wall moves by 2 m in y, from 0 s to 10 s; seen from above, its places overlap'}, ...
 	1, secondsPerStep, drawStage(2)); ...
-	fcn_INTERNAL_makePanel({'Panel 3: with time as the third axis, the wall at time 0 and at time 10 are two flats, one above the other'}, ...
+	fcn_INTERNAL_makePanel({'Panel 3: with time as the third axis, the wall at 0 s and at 10 s are two flats, one above the other'}, ...
 	1, secondsPerStep, drawStage(3)); ...
 	fcn_INTERNAL_makePanel({'Panel 4: each edge of the wall, moving from one time to the next, makes a side: together they close the shape'}, ...
 	4, secondsPerStep, drawStage(4)); ...
 	fcn_INTERNAL_makePanel({sprintf('Panel 5: the faces are cut into %.0f triangles (surfels), which a planner can check a route against', size(allSurfels,1))}, ...
 	1, secondsPerStep, drawStage(5)); ...
-	fcn_INTERNAL_makePanel({'Panel 6: corners added every 2 in time give a planner more points to route past'}, ...
+	fcn_INTERNAL_makePanel({'Panel 6: corners added every 2 s give a planner more points to route past'}, ...
 	1, secondsPerStep, drawStage(6)); ...
 	fcn_INTERNAL_makePanel({'Panel 7: a route is a line that goes up in time; this one passes over the top of the wall'}, ...
 	1, secondsPerStep, drawStage(7)); ...
@@ -148,35 +152,35 @@ isFromAbove = any(stage==[1 2 8]);
 grid(demoAxes,'on');
 xlim(demoAxes,[-1 10]);
 ylim(demoAxes,[-1 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
+xlabel(demoAxes,'x (m)');
+ylabel(demoAxes,'y (m)');
 if isFromAbove
 	axis(demoAxes,'equal');
 	xlim(demoAxes,[-1 10]);
 	ylim(demoAxes,[-1 8]);
 else
 	zlim(demoAxes,[0 10]);
-	zlabel(demoAxes,'t');
+	zlabel(demoAxes,'t (s)');
 	view(demoAxes,[-35 25]);
 end
 
 if stage==1
-	fcn_INTERNAL_fillWall(demoAxes, sceneData, 0, wallColor, 0.5, 'The wall at time 0');
+	fcn_INTERNAL_fillWall(demoAxes, sceneData, 0, wallColor, 0.5, 'The wall at 0 s');
 elseif stage==2
-	fcn_INTERNAL_fillWall(demoAxes, sceneData, 0, wallColor, 0.5, 'The wall at time 0');
-	fcn_INTERNAL_fillWall(demoAxes, sceneData, 5, [0.5 0.5 0.5], 0.3, 'The wall at time 5');
-	fcn_INTERNAL_fillWall(demoAxes, sceneData, 10, [1 0.6 0], 0.3, 'The wall at time 10');
+	fcn_INTERNAL_fillWall(demoAxes, sceneData, 0, wallColor, 0.5, 'The wall at 0 s');
+	fcn_INTERNAL_fillWall(demoAxes, sceneData, 5, [0.5 0.5 0.5], 0.3, 'The wall at 5 s');
+	fcn_INTERNAL_fillWall(demoAxes, sceneData, 10, [1 0.6 0], 0.3, 'The wall at 10 s');
 elseif stage==8
 	thisPoint = sceneData.RouteDense(stepIndex,:);
 	fcn_INTERNAL_fillWall(demoAxes, sceneData, thisPoint(3), wallColor, 0.5, '');
 	plot(demoAxes, sceneData.RouteDense(1:stepIndex,1), sceneData.RouteDense(1:stepIndex,2), 'k-', 'LineWidth',2);
 	plot(demoAxes, thisPoint(1), thisPoint(2), 'ko', 'MarkerSize',10, 'MarkerFaceColor','r');
-	stepLines = {sprintf('Time %.2f: the vehicle (red) is at (%.2f, %.2f)', thisPoint(3), thisPoint(1), thisPoint(2))};
+	stepLines = {sprintf('Time %.2f s: the vehicle (red) is at x = %.2f m, y = %.2f m', thisPoint(3), thisPoint(1), thisPoint(2))};
 end
 
 % The flats, and as many sides as this step shows
 if stage==3 || stage==4
-	flatNames = {'The wall at time 0', 'The wall at time 10'};
+	flatNames = {'The wall at 0 s', 'The wall at 10 s'};
 	for ith_flat = 1:2
 		fcn_INTERNAL_fillFacet(demoAxes, sceneData.Flats(ith_flat,:), wallColor, flatNames{ith_flat});
 	end

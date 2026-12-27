@@ -49,7 +49,7 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L002 · R001
 - **Waits on:** a VGraph release that holds the 3D visibility graph
 - **As of:** 2026-12-26 22:34
 - **W-items:**
-  - W006 (Claude, waiting): the studies use VGraph's function. Resumes when: that release is out.
+  - W006 (Claude, waiting): the studies use VGraph's function; in the same edit, the dotted route in the threadpulling study becomes a solid line (Sean about demos, 11:02 PM: "Avoid dotted lines in demos", passed on by the Kit). Resumes when: that release is out.
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
