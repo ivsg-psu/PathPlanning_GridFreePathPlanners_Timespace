@@ -33,8 +33,6 @@ State: seven functions, one demo and four studies; no release yet (W004). (from 
 
 ## Layout (only what differs from the profile's standard)
 - Studies: research scripts that plan routes past moving obstacles; on the path, not function tests. (from Studies/README.md)
-- `Documents/Documentation_Templates_*.md` and `Documents/ExampleTemplatePowerpoint.pptx` are Templates' own (Q010). (from the file list)
-
 ## Single sources ("one list in one place")
 - The demos in the menu: `demoList` in the main demo script, its EDIT HERE block. (from script_demo_Timespace.m)
 - The libraries this repo needs: `dependencies.json`. What only the studies need: `Studies/README.md`. (from script_demo_Timespace.m, Studies/README.md)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->

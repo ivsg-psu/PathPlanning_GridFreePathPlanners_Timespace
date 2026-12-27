@@ -33,3 +33,8 @@ Answers to Q001 to Q007 and Q009, all (A), with one addition: Q006 "(A) and (B) 
 - Q007: no MapGen.
 - Q009: the shorter names stay.
 Affects: W002, W005.
+
+## D004 · 2026-12-26, asked 22:42 ET · Sean Brennan (clicked in the Kit's chat, passed on by the Kit's session)
+Q010 (A): the four leftover Templates files come out of `Documents/`.
+Why: the originals are in Templates.
+Affects: W002, W007.

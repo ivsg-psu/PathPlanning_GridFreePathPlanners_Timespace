@@ -1,5 +1,5 @@
 # Work queue: Timespace   (updated 2026-12-26)
-Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
+Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -16,25 +16,26 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 - **the 3D visibility graph**: `fcn_Visibility_3dGraphGlobal`, which says which points in x, y and time can be reached from which. It is in BoundedAStar and is moving to VGraph.
 
 ## Priorities
-*As of: 2026-12-26 22:38*
+*As of: 2026-12-26 22:53*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Timespace has its first release
 *Functions, demo, studies and README are done and tested, on a branch. Nothing is on main yet.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Sean looks at the demo, says what happens to four leftover Templates files, then merges and publishes.
+- **What:** Sean looks at the demo, then merges and publishes.
 - **Why:** BoundedAStar can only switch to these functions once there is a release.
 - **Next by:** Sean
-- **Next:** play the demo (T001) and answer Q010
+- **Next:** play the demo (T001)
 - **Sean's part:** Light: about 5 min now, then a merge and a release
 - **Duration:** Claude 10 min, Sean 15 min
 - **Can start:** now
 - **Waits on:** Sean's look at the demo, Sean's OK, and a VGraph release that holds the 3D visibility graph
-- **As of:** 2026-12-26 22:38
+- **As of:** 2026-12-26 22:53
 - **W-items:**
-  - T001 (Sean, light): the demo is clear and well paced. The Kit's session asks Sean.
-  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: T001 has passed, Q010 is answered and W006 is done.
+  - T001 (Sean, light): the demo is clear and well paced. The Kit's session asks Sean. Until then the demo's files stay as they are, and this branch stays checked out.
+  - W007 (Claude, waiting): the comment in `script_demo_Timespace.m`, line 160, points to the demo rules in the Templates repo, not to a file that is gone. Resumes when: T001 is answered.
+  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: T001 has passed, and W006 and W007 are done.
 
 ### #2 The studies run with VGraph's release
 *The four studies run today with BoundedAStar's copy of the 3D visibility graph, which is moving to VGraph.*
@@ -56,7 +57,7 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q010** What happens to four Templates files still in Timespace's `Documents/`: `Documentation_Templates_DemoScripts.md` (rules for demos), `Documentation_Templates_Dependencies.md` (how libraries are installed), `Documentation_Templates_template.md` and `ExampleTemplatePowerpoint.pptx`? They are not examples, so they were left. (A) *Recommended.* Take them out: the originals are in Templates, and the kit's `Documentation_Timespace_template.md` replaces the third. (B) Keep them.
+- (none)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
