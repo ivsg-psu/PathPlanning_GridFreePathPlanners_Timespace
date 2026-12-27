@@ -1,5 +1,5 @@
 # Work queue: Timespace   (updated 2026-12-26)
-Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L001 · R001
+Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -16,26 +16,24 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L001 · R001
 - **the 3D visibility graph**: `fcn_Visibility_3dGraphGlobal`, which says which points in x, y and time can be reached from which. It is in BoundedAStar and is moving to VGraph.
 
 ## Priorities
-*As of: 2026-12-26 22:53*
+*As of: 2026-12-26 23:04*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Timespace has its first release
-*Functions, demo, studies and README are done and tested, on a branch. Nothing is on main yet.*
+*Everything is done, tested and prepared on a branch, except one call in four studies. Nothing is on main yet.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Sean looks at the demo, then merges and publishes.
+- **What:** Claude switches the studies to VGraph's function and asks for the release; Sean merges and publishes.
 - **Why:** BoundedAStar can only switch to these functions once there is a release.
-- **Next by:** Sean
-- **Next:** play the demo (T001)
-- **Sean's part:** Light: about 5 min now, then a merge and a release
-- **Duration:** Claude 10 min, Sean 15 min
-- **Can start:** now
-- **Waits on:** Sean's look at the demo, Sean's OK, and a VGraph release that holds the 3D visibility graph
-- **As of:** 2026-12-26 22:53
+- **Next by:** Claude
+- **Next:** W006, then the request, from `Documents/Claude/release_draft.md`
+- **Sean's part:** Light: one merge and one release, about 10 min
+- **Duration:** Claude 20 min, Sean 10 min
+- **Can start:** when VGraph's release is out
+- **Waits on:** a VGraph release that holds the 3D visibility graph
+- **As of:** 2026-12-26 23:04
 - **W-items:**
-  - T001 (Sean, light): the demo is clear and well paced. The Kit's session asks Sean. Until then the demo's files stay as they are, and this branch stays checked out.
-  - W007 (Claude, waiting): the comment in `script_demo_Timespace.m`, line 160, points to the demo rules in the Templates repo, not to a file that is gone. Resumes when: T001 is answered.
-  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: T001 has passed, and W006 and W007 are done.
+  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: W006 is done.
 
 ### #2 The studies run with VGraph's release
 *The four studies run today with BoundedAStar's copy of the 3D visibility graph, which is moving to VGraph.*
@@ -61,7 +59,7 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L001 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- **T001** Is the new demo clear, and is its pace right? Run `script_demo_Timespace` in the repo's root folder, then choose demo 1 (about 30 s). Judge the 3D view angle, the colors, and the animation in panel 8. Code already checks that it plays to the end and prints nothing.
+- (none)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -69,7 +67,7 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L001 · R001
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- (none)
+- L001 (Claude, 2026-12-26 23:10) Every section of a test script defines the variables it uses. DebugTools' release check runs each section alone: 25 of 108 sections here failed that way, though every script passed when run whole. → proposed layer: skill `matlab-ivsg-style` (test script points)
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
@@ -85,6 +83,8 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L001 · R001
   - Plots show no units, and no longer use random colors.
 
 ## Finished (newest first)
+- 2026-12-26 T001 The demo passed. Sean, 10:54 PM, in the Kit's chat, asked whether Demo 1 looks right: "Looks good. Pass." (passed on by the Kit)
+- 2026-12-26 W007 The comment in the main demo points to the demo rules in the Templates repo.
 - 2026-12-26 W002 Timespace has its own README, main demo and one demo (movingWall). Templates' examples are out, and the four studies are in, with the same route costs as before.
 - 2026-12-26 W005 The four draft choices are confirmed (D003): no units, inputs by position and by name, no MapGen, the shorter names.
 - 2026-12-26 W003 The suspected faults are settled: all were real, plus one found on the way (B009). Each has a BUG case that failed before the fix and passes after. B007 and B008 were shown on the untouched code.

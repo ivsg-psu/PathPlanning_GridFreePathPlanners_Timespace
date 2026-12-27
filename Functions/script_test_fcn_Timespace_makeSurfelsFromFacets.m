@@ -127,6 +127,9 @@ assert(abs(sum(areas)-3)<1e-12);
 %% TEST case: The figure number by position and by name; no obstacles
 figNum = 20003;
 fprintf(1,'Figure %.0f: TEST case: The figure number by position and by name; no obstacles\n',figNum);
+triangle = struct('vertices',[0 0 0 1; 2 0 0 2; 1 1 0 3; 3 0 10 1; 5 0 10 2; 4 1 10 3]);
+withFacets = fcn_Timespace_makeFacetsFromVerts(triangle);
+allSurfels = fcn_Timespace_makeSurfelsFromFacets(withFacets);
 assert(isequal(fcn_Timespace_makeSurfelsFromFacets(withFacets, -1), ...
     fcn_Timespace_makeSurfelsFromFacets(withFacets, FigNum=-1), allSurfels));
 assert(isequal(zeros(0,9), fcn_Timespace_makeSurfelsFromFacets(struct('flats',{},'sides',{}))));
@@ -134,9 +137,11 @@ assert(isequal(zeros(0,9), fcn_Timespace_makeSurfelsFromFacets(struct('flats',{}
 %% TEST case: Wrong inputs are errors, each with its own ID
 figNum = 20004;
 fprintf(1,'Figure %.0f: TEST case: Wrong inputs are errors, each with its own ID\n',figNum);
+triangle = struct('vertices',[0 0 0 1; 2 0 0 2; 1 1 0 3; 3 0 10 1; 5 0 10 2; 4 1 10 3]);
+withFacets = fcn_Timespace_makeFacetsFromVerts(triangle);
 badCases = {
     {[1 2 3]},                       'Timespace:makeSurfelsFromFacets:badPolytopes';
-    {struct('vertices',vertices)},   'Timespace:makeSurfelsFromFacets:badPolytopes'; % no faces yet
+    {triangle},                        'Timespace:makeSurfelsFromFacets:badPolytopes'; % no faces yet
     {withFacets, 3, 'FigNum', 3},    'Timespace:makeSurfelsFromFacets:badOption'};
 for ith_case = 1:size(badCases,1)
     errorID = 'no error';
@@ -182,6 +187,8 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
+triangle = struct('vertices',[0 0 0 1; 2 0 0 2; 1 1 0 3; 3 0 10 1; 5 0 10 2; 4 1 10 3]);
+withFacets = fcn_Timespace_makeFacetsFromVerts(triangle);
 Niterations = 100;
 
 

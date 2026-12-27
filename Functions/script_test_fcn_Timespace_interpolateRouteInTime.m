@@ -119,12 +119,15 @@ assert(isequal(routeDense,[0 0 0; 1 1 1; 2 2 2; 2 2 3; 2 2 4; 1 2 5; 0 2 6]));
 %% TEST case: The figure number by position and by name
 figNum = 20004;
 fprintf(1,'Figure %.0f: TEST case: The figure number by position and by name\n',figNum);
+route = [1 0.5 0; 0.7 0.2 20; 0.5 3 40; 1.3 2 60];
+baseline = load('baseline_BoundedAStar_2026_12_26.mat');
 assert(isequal(fcn_Timespace_interpolateRouteInTime(route, 1, -1), ...
     fcn_Timespace_interpolateRouteInTime(route, 1, FigNum=-1), baseline.results.routeInTime));
 
 %% TEST case: Wrong inputs are errors, each with its own ID
 figNum = 20005;
 fprintf(1,'Figure %.0f: TEST case: Wrong inputs are errors, each with its own ID\n',figNum);
+route = [1 0.5 0; 0.7 0.2 20; 0.5 3 40; 1.3 2 60];
 badCases = {
     {'abc', 1},                    'Timespace:interpolateRouteInTime:badRoute';
     {[0 0; 1 1], 1},               'Timespace:interpolateRouteInTime:badRoute'; % no time
@@ -176,6 +179,7 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
+route = [0 0 0; 4 0 4; 4 8 8];
 Niterations = 100;
 
 

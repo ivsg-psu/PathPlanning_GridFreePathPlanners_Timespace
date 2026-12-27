@@ -200,6 +200,7 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
+square = struct('xv',[0 1 1 0],'yv',[0 0 1 1]);
 Niterations = 100;
 
 

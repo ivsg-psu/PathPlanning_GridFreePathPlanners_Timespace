@@ -104,6 +104,7 @@ assert(max(abs(routeDense-[0 0; 0.5 0; 1 0; 1.5 0; 2 0; 2 0.5; 2 1]),[],'all')<1
 %% TEST case: More columns are allowed, and the same point twice in a row is used once
 figNum = 20002;
 fprintf(1,'Figure %.0f: TEST case: More columns are allowed, and the same point twice in a row is used once\n',figNum);
+routeDense = fcn_Timespace_interpolateRouteSpatially([0 0; 2 0; 2 1], 0.5);
 withNumbers = [0 0 1; 2 0 2; 2 0 3; 2 1 4];
 assert(isequal(routeDense,fcn_Timespace_interpolateRouteSpatially(withNumbers, 0.5)));
 assert(isequal([3 4],fcn_Timespace_interpolateRouteSpatially([3 4], 0.5))); % one point
@@ -111,6 +112,7 @@ assert(isequal([3 4],fcn_Timespace_interpolateRouteSpatially([3 4], 0.5))); % on
 %% TEST case: The figure number by position and by name
 figNum = 20003;
 fprintf(1,'Figure %.0f: TEST case: The figure number by position and by name\n',figNum);
+routeDense = fcn_Timespace_interpolateRouteSpatially([0 0; 2 0; 2 1], 0.5);
 assert(isequal(fcn_Timespace_interpolateRouteSpatially([0 0; 2 0; 2 1], 0.5, -1), ...
     fcn_Timespace_interpolateRouteSpatially([0 0; 2 0; 2 1], 0.5, FigNum=-1), routeDense));
 
@@ -167,6 +169,7 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
+route = [0 0; 3 4; 3 8];
 Niterations = 100;
 
 

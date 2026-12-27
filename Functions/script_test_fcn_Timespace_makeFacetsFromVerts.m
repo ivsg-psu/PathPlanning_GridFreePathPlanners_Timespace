@@ -114,6 +114,7 @@ assert(isequal(fcn_Timespace_makeFacetsFromVerts(triangle, -1), ...
 %% TEST case: Plotting leaves the caller's random numbers alone
 figNum = 20003;
 fprintf(1,'Figure %.0f: TEST case: Plotting leaves the caller''s random numbers alone\n',figNum);
+triangle = struct('vertices',[0 0 0 1; 2 0 0 2; 1 1 0 3; 3 0 10 1; 5 0 10 2; 4 1 10 3]);
 rng(4); expected = rand;
 rng(4); fcn_Timespace_makeFacetsFromVerts(triangle, FigNum=figNum);
 assert(isequal(expected,rand));
@@ -122,6 +123,7 @@ close(findall(groot,'Type','figure','Number',figNum));
 %% TEST case: Wrong inputs are errors, each with its own ID
 figNum = 20004;
 fprintf(1,'Figure %.0f: TEST case: Wrong inputs are errors, each with its own ID\n',figNum);
+triangle = struct('vertices',[0 0 0 1; 2 0 0 2; 1 1 0 3; 3 0 10 1; 5 0 10 2; 4 1 10 3]);
 badCases = {
     {[1 2 3]},                                                  'Timespace:makeFacetsFromVerts:badPolytopes';
     {struct('vertices',[0 0 0; 1 1 1])},                        'Timespace:makeFacetsFromVerts:badPolytopes';
@@ -172,6 +174,7 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
+triangle = struct('vertices',[0 0 0 1; 2 0 0 2; 1 1 0 3; 3 0 10 1; 5 0 10 2; 4 1 10 3]);
 Niterations = 100;
 
 

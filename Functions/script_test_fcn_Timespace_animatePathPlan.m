@@ -121,6 +121,8 @@ close(figHandle);
 %% TEST case: Drawn out of sight, the pictures are complete and differ
 figNum = 20002;
 fprintf(1,'Figure %.0f: TEST case: Drawn out of sight, the pictures are complete and differ\n',figNum);
+wall = struct('vertices',[4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4]);
+route = [0 3 0; 4 7 6; 9 3 10];
 fileName = fcn_Timespace_animatePathPlan(route(1,:), route(3,:), wall, route, 2, [-1 10], [-1 8], FileName=[tempname '.gif']);
 [pictures,colorMap] = imread(fileName,'Frames','all');
 assert(isequal(3,size(pictures,4)) && ~isempty(colorMap));
@@ -130,6 +132,8 @@ assert(isempty(findall(groot,'Type','figure'))); % its own figure is closed
 %% TEST case: Without a file name, the file goes to the current folder
 figNum = 20003;
 fprintf(1,'Figure %.0f: TEST case: Without a file name, the file goes to the current folder\n',figNum);
+wall = struct('vertices',[4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4]);
+route = [0 3 0; 4 7 6; 9 3 10];
 testFolder = tempname; mkdir(testFolder); oldFolder = cd(testFolder);
 goBack = onCleanup(@() cd(oldFolder));
 fileName = fcn_Timespace_animatePathPlan(route(1,:), route(3,:), wall, route, 2, [-1 10], [-1 8], -1);
@@ -151,6 +155,7 @@ clear goBack % back to the folder from before
 %% TEST case: Obstacles with only dense_vertices, and outside their times
 figNum = 20004;
 fprintf(1,'Figure %.0f: TEST case: Obstacles with only dense_vertices, and outside their times\n',figNum);
+wall = struct('vertices',[4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4]);
 onlyDense = struct('dense_vertices',wall.vertices);
 fcn_Timespace_animatePathPlan([0 3 0], [9 3 12], onlyDense, [0 3 0; 4 7 5], 2, [-1 10], [-1 8], FileName=[tempname '.gif'], FigNum=figNum);
 figHandle = findall(groot,'Type','figure','Number',figNum);
@@ -165,6 +170,8 @@ close(figHandle);
 %% TEST case: Wrong inputs are errors, each with its own ID
 figNum = 20005;
 fprintf(1,'Figure %.0f: TEST case: Wrong inputs are errors, each with its own ID\n',figNum);
+wall = struct('vertices',[4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4]);
+route = [0 3 0; 4 7 6; 9 3 10];
 badCases = {
     {[0 0], [9 3 10], wall, route, 2, [0 1], [0 1]},                 'Timespace:animatePathPlan:badPoint';
     {[0 3 0], [9 3 10], struct, route, 2, [0 1], [0 1]},             'Timespace:animatePathPlan:badPolytopes';

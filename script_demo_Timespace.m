@@ -25,8 +25,8 @@
 %
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First version: seven functions and their tests from BoundedAStar,
-%   % renamed, with nine faults fixed (Documents/Claude/work_queue.md lists
-%   % them until the release)
+%   % renamed, with nine faults fixed (B001 to B009: each has a BUG case in
+%   % the function's test script)
 %   % * fcn_Timespace_makePolyhedraFromPolygons, makeFacetsFromVerts,
 %   %   % makeSurfelsFromFacets, interpolatePolytopesInTime,
 %   %   % interpolateRouteInTime, interpolateRouteSpatially, animatePathPlan
@@ -157,8 +157,8 @@ disp('Welcome to the demo code for the Timespace library!')
 % (fcn_Timespace_demoMenu, in Functions): click a demo, or type its
 % number. Each says about how long it takes. Each demo is one script that
 % plays its work as panels in one figure, named with the demo's number
-% (rules: Documents/Documentation_Templates_DemoScripts.md). The menu runs
-% it in the base workspace, so its results are there afterward, then
+% (rules: the repo Errata_MATLAB_Templates, Documents/
+% Documentation_Templates_DemoScripts.md). The menu runs it in the base workspace, so its results are there afterward, then
 % prints the one line that runs it outside the menu, so it can be copied.
 % Enter runs the next demo not yet shown; "Play all" runs every demo not
 % yet shown; "Start over" clears the "shown" marks; "Close" (or q) closes

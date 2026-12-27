@@ -126,6 +126,8 @@ end
 %% TEST case: The figure number by position and by name
 figNum = 20003;
 fprintf(1,'Figure %.0f: TEST case: The figure number by position and by name\n',figNum);
+baseline = load('baseline_BoundedAStar_2026_12_26.mat');
+results = baseline.results;
 wall = baseline.results.facetsWall;
 assert(isequal(fcn_Timespace_interpolatePolytopesInTime(wall, 2, -1), ...
     fcn_Timespace_interpolatePolytopesInTime(wall, 2, FigNum=-1), results.denseWall));
@@ -133,6 +135,7 @@ assert(isequal(fcn_Timespace_interpolatePolytopesInTime(wall, 2, -1), ...
 %% TEST case: Wrong inputs are errors, each with its own ID
 figNum = 20004;
 fprintf(1,'Figure %.0f: TEST case: Wrong inputs are errors, each with its own ID\n',figNum);
+wall = struct('vertices',[4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4]);
 badCases = {
     {[1 2 3], 1},                                    'Timespace:interpolatePolytopesInTime:badPolytopes';
     {struct('vertices',[0 0 0; 1 1 1]), 1},          'Timespace:interpolatePolytopesInTime:badPolytopes';
@@ -184,6 +187,7 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
+wall = struct('vertices',[4 0 0 1; 5 0 0 2; 5 4 0 3; 4 4 0 4; 4 2 10 1; 5 2 10 2; 5 6 10 3; 4 6 10 4]);
 Niterations = 100;
 
 
