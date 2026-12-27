@@ -1,5 +1,5 @@
-# Work queue: Timespace   (updated 2026-12-26)
-Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L002 · R001
+# Work queue: Timespace   (updated 2026-12-27)
+Next IDs: Q012 · S001 · W008 · D006 · T002 · B010 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,43 +13,13 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L002 · R001
 - **the seven functions**: the timespace functions that were staged in BoundedAStar, `Functions/ToVisibility3D/`: they make moving obstacles into solid shapes, add points in time or along a route, and animate a route.
 - **surfel**: a small triangle; the surface of a solid shape is cut into them.
 - **the baseline**: what the untouched functions gave, `Data/baseline_BoundedAStar_2026_12_26.mat`.
-- **the 3D visibility graph**: `fcn_Visibility_3dGraphGlobal`, which says which points in x, y and time can be reached from which. It is in BoundedAStar and is moving to VGraph.
+- **the 3D visibility graph**: `fcn_VGraph_3dGraphGlobal` of the VGraph library, which says which points in x, y and time can be reached from which. The studies need it.
 
 ## Priorities
-*As of: 2026-12-26 23:04*
+*As of: 2026-12-27 01:44*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Timespace has its first release
-*Everything is done, tested and prepared on a branch, except one call in four studies. Nothing is on main yet.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Claude switches the studies to VGraph's function and asks for the release; Sean merges and publishes.
-- **Why:** BoundedAStar can only switch to these functions once there is a release.
-- **Next by:** Claude
-- **Next:** W006, then the request, from `Documents/Claude/release_draft.md`
-- **Sean's part:** Light: one merge and one release, about 10 min
-- **Duration:** Claude 20 min, Sean 10 min
-- **Can start:** when VGraph's release is out
-- **Waits on:** a VGraph release that holds the 3D visibility graph
-- **As of:** 2026-12-26 23:04
-- **W-items:**
-  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: W006 is done.
-
-### #2 The studies run with VGraph's release
-*The four studies run today with BoundedAStar's copy of the 3D visibility graph, which is moving to VGraph.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** the studies call the function by the name VGraph gives it, and their README says how to get it.
-- **Why:** when BoundedAStar drops its copy, the studies would stop at their first check.
-- **Next by:** Claude
-- **Next:** change the call in four studies to `fcn_VGraph_3dGraphGlobal` (see Item notes, W006), and run them again
-- **Sean's part:** Unattended: nothing
-- **Duration:** Claude 10 min
-- **Can start:** when VGraph has a release with the 3D functions
-- **Waits on:** a VGraph release that holds the 3D visibility graph
-- **As of:** 2026-12-26 22:34
-- **W-items:**
-  - W006 (Claude, waiting): the studies use VGraph's function; in the same edit, the dotted route in the threadpulling study becomes a solid line (Sean about demos, 11:02 PM: "Avoid dotted lines in demos", passed on by the Kit). Resumes when: that release is out.
+(no open cards: everything planned is in the release Timespace_2026_12_27)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -71,8 +41,7 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
-- **W006** VGraph's session answered on 2026-12-26: the function will be `fcn_VGraph_3dGraphGlobal(verts, start, finish, allSurfels, speedLimit, timeSpacePolytopes, FigNum=figNum)`, without `dt`. Sean settled these inputs that evening (VGraph's Q036 A, passed on by the Kit). The change is not prepared before the release: it could not be tested, since VGraph's folder is not approved for this repo's sessions. VGraph does not need Timespace, so there is no circle. Planned release: VGraph_v2026_12_26.
-- **REQ_Timespace_W003** sent to BoundedAStar on 2026-12-26: the nine faults its copies still have.
+- **REQ_Timespace_W003** sent to BoundedAStar on 2026-12-26: the nine faults its copies still have. The start-up hook shows its receipt.
 - **Which libraries the studies need** (Sean, D003: "investigate if additional dependencies are really needed"): only the 3D visibility graph. On all four maps, eight routes, MATLAB's `shortestpath` gave the same cost (to rounding) and the same route as AStar through BoundedAStar. PlannerTools' answer was never used, and MapGen gave one number in a title. Details: `Studies/README.md`.
 - **Q008** (what writes the GIF) was settled by a test and is not asked. MATLAB's `exportgraphics` with `Append` showed each picture for 0.08 s, whatever was wanted, and made pictures of another size. The outside function `gif` itself only calls MATLAB's `getframe` and `imwrite`; called directly, they gave the same number of pictures, size and time per picture as `gif`. So `gif` was not copied.
 - **What a caller from BoundedAStar will notice** (for the release notes):
@@ -83,6 +52,8 @@ Next IDs: Q011 · S001 · W008 · D005 · T002 · B010 · L002 · R001
   - Plots show no units, and no longer use random colors.
 
 ## Finished (newest first)
+- 2026-12-27 W004 The first release: closed by the release Timespace_2026_12_27. Evidence: `release_Timespace_2026_12_27.md`; notes: README.md.
+- 2026-12-27 W006 The four studies use VGraph's function (VGraph_v2026_12_26). Its graph is the same as the old one on all four maps, edge for edge, and so are all eight routes. The dotted line in the threadpulling study is solid.
 - 2026-12-26 T001 The demo passed. Sean, 10:54 PM, in the Kit's chat, asked whether Demo 1 looks right: "Looks good. Pass." (passed on by the Kit)
 - 2026-12-26 W007 The comment in the main demo points to the demo rules in the Templates repo.
 - 2026-12-26 W002 Timespace has its own README, main demo and one demo (movingWall). Templates' examples are out, and the four studies are in, with the same route costs as before.

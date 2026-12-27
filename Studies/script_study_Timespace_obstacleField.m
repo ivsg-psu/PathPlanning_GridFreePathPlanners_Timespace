@@ -1,6 +1,6 @@
 % script_study_Timespace_obstacleField
 % Plans the fastest route through a field of 20 obstacles, each with a random
-% velocity, to a finish that moves too. Needs the 3D visibility graph
+% velocity, to a finish that moves too. Needs the VGraph library's 3D visibility graph
 % (Studies/README.md).
 %
 % How to run: run script_demo_Timespace first, then this script by name.
@@ -26,6 +26,10 @@
 %   % needed. Same cost as before
 % - Plans once. The loop that was to time ten runs stopped in its first one
 % - The plots use this repo's functions; the slow plots of every edge are gone
+%
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses fcn_VGraph_3dGraphGlobal of VGraph_v2026_12_26, where the 3D
+%   % visibility graph lives now. Same graph and same routes
 
 % TO-DO:
 %
@@ -60,8 +64,8 @@ allSurfels = fcn_Timespace_makeSurfelsFromFacets(timeSpacePolytopes);
 points = [denseVertices(:,1:3); start; finish];
 startRow = size(denseVertices,1)+1;
 finishRows = startRow+1:size(points,1);
-fprintf(1,'Making the visibility graph (about 20 s, and several GB of memory)...\n');
-visibilityGraph = fcn_Visibility_3dGraphGlobal(denseVertices(:,1:3), start, finish, allSurfels, speedLimit, timeSpacePolytopes, dt);
+fprintf(1,'Making the visibility graph (about 10 s)...\n');
+visibilityGraph = fcn_VGraph_3dGraphGlobal(denseVertices(:,1:3), start, finish, allSurfels, speedLimit, timeSpacePolytopes);
 [~, route] = fcn_INTERNAL_planRoute(visibilityGraph, points, startRow, finishRows, 3); % the fastest route
 
 %% The result
@@ -94,9 +98,9 @@ function fcn_INTERNAL_checkSetup
 if ~exist('fcn_Timespace_makeFacetsFromVerts','file')
     error('Run script_demo_Timespace first, from the repo root: it puts this repo''s folders on the path.');
 end
-if ~exist('fcn_Visibility_3dGraphGlobal','file')
-    error(['This study needs the 3D visibility graph, fcn_Visibility_3dGraphGlobal, which Timespace does ' ...
-        'not install. See Studies/README.md, "What the studies need".']);
+if ~exist('fcn_VGraph_3dGraphGlobal','file')
+    error(['This study needs the 3D visibility graph, fcn_VGraph_3dGraphGlobal, of the VGraph library, which Timespace does ' ...
+        'not install. See Studies/README.md, "What the studies need", for how to get it.']);
 end
 end % Ends fcn_INTERNAL_checkSetup
 

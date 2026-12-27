@@ -1,6 +1,6 @@
 % script_study_Timespace_threePolytopes
 % Plans a route past three moving triangles, drawn by hand, to a finish that
-% moves too. Needs the 3D visibility graph (Studies/README.md).
+% moves too. Needs the VGraph library's 3D visibility graph (Studies/README.md).
 %
 % How to run: run script_demo_Timespace first, then this script by name.
 %
@@ -24,6 +24,10 @@
 %   % needed. Same route and cost as before
 % - The plots use this repo's functions; the plot of the speed limit and the
 %   % slow plot of every edge are gone
+%
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses fcn_VGraph_3dGraphGlobal of VGraph_v2026_12_26, where the 3D
+%   % visibility graph lives now. Same graph and same routes
 
 % TO-DO:
 %
@@ -57,7 +61,7 @@ allSurfels = fcn_Timespace_makeSurfelsFromFacets(timeSpacePolytopes);
 points = [denseVertices(:,1:3); start; finish];
 startRow = size(denseVertices,1)+1;
 finishRows = startRow+1:size(points,1);
-visibilityGraph = fcn_Visibility_3dGraphGlobal(denseVertices(:,1:3), start, finish, allSurfels, speedLimit, timeSpacePolytopes, dt);
+visibilityGraph = fcn_VGraph_3dGraphGlobal(denseVertices(:,1:3), start, finish, allSurfels, speedLimit, timeSpacePolytopes);
 [cost, route] = fcn_INTERNAL_planRoute(visibilityGraph, points, startRow, finishRows, 1:3);
 
 %% The result
@@ -88,9 +92,9 @@ function fcn_INTERNAL_checkSetup
 if ~exist('fcn_Timespace_makeFacetsFromVerts','file')
     error('Run script_demo_Timespace first, from the repo root: it puts this repo''s folders on the path.');
 end
-if ~exist('fcn_Visibility_3dGraphGlobal','file')
-    error(['This study needs the 3D visibility graph, fcn_Visibility_3dGraphGlobal, which Timespace does ' ...
-        'not install. See Studies/README.md, "What the studies need".']);
+if ~exist('fcn_VGraph_3dGraphGlobal','file')
+    error(['This study needs the 3D visibility graph, fcn_VGraph_3dGraphGlobal, of the VGraph library, which Timespace does ' ...
+        'not install. See Studies/README.md, "What the studies need", for how to get it.']);
 end
 end % Ends fcn_INTERNAL_checkSetup
 

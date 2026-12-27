@@ -28,6 +28,10 @@
 %   % Same costs as before
 % - The random motion is the same every time (rng)
 % - The plots use this repo's functions; the slow plots of every edge are gone
+%
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses fcn_VGraph_3dGraphGlobal of VGraph_v2026_12_26, where the 3D
+%   % visibility graph lives now. Same graph and same routes
 
 % TO-DO:
 %
@@ -61,8 +65,8 @@ allSurfels = fcn_Timespace_makeSurfelsFromFacets(timeSpacePolytopes);
 %% Which points can be reached from which: one graph holds all five finishes
 points = [denseVertices(:,1:3); start; finishes];
 startRow = size(denseVertices,1)+1;
-fprintf(1,'Making the visibility graph (about 20 s, and several GB of memory)...\n');
-visibilityGraph = fcn_Visibility_3dGraphGlobal(denseVertices(:,1:3), start, finishes, allSurfels, speedLimit, timeSpacePolytopes, dt);
+fprintf(1,'Making the visibility graph (about 10 s)...\n');
+visibilityGraph = fcn_VGraph_3dGraphGlobal(denseVertices(:,1:3), start, finishes, allSurfels, speedLimit, timeSpacePolytopes);
 
 %% The shortest route to each finish
 straightDistances = vecnorm(finishes(:,1:2)-start(1:2),2,2);
@@ -109,9 +113,9 @@ function fcn_INTERNAL_checkSetup
 if ~exist('fcn_Timespace_makeFacetsFromVerts','file')
     error('Run script_demo_Timespace first, from the repo root: it puts this repo''s folders on the path.');
 end
-if ~exist('fcn_Visibility_3dGraphGlobal','file')
-    error(['This study needs the 3D visibility graph, fcn_Visibility_3dGraphGlobal, which Timespace does ' ...
-        'not install. See Studies/README.md, "What the studies need".']);
+if ~exist('fcn_VGraph_3dGraphGlobal','file')
+    error(['This study needs the 3D visibility graph, fcn_VGraph_3dGraphGlobal, of the VGraph library, which Timespace does ' ...
+        'not install. See Studies/README.md, "What the studies need", for how to get it.']);
 end
 end % Ends fcn_INTERNAL_checkSetup
 

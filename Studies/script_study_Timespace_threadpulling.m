@@ -27,6 +27,11 @@
 % - The part that was switched off (planning again with all corners and the
 %   % points along the route) is gone
 % - The plots use this repo's functions; the slow plots of every edge are gone
+%
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses fcn_VGraph_3dGraphGlobal of VGraph_v2026_12_26, where the 3D
+%   % visibility graph lives now. Same graph and same routes
+% - The second route is drawn as a solid line, not a dotted one
 
 % TO-DO:
 %
@@ -56,14 +61,14 @@ allSurfels = fcn_Timespace_makeSurfelsFromFacets(timeSpacePolytopes);
 points = [denseVertices(:,1:3); start; finish];
 startRow = size(denseVertices,1)+1;
 finishRows = startRow+1:size(points,1);
-fprintf(1,'Making the visibility graph (about 35 s, and several GB of memory)...\n');
-visibilityGraph = fcn_Visibility_3dGraphGlobal(denseVertices(:,1:3), start, finish, allSurfels, speedLimit, timeSpacePolytopes, dt);
+fprintf(1,'Making the visibility graph (about 15 s)...\n');
+visibilityGraph = fcn_VGraph_3dGraphGlobal(denseVertices(:,1:3), start, finish, allSurfels, speedLimit, timeSpacePolytopes);
 [firstLength, firstRoute] = fcn_INTERNAL_planRoute(visibilityGraph, points, startRow, finishRows, 1:2);
 
 %% The second route: only from the points along the first one
 routePoints = fcn_Timespace_interpolateRouteInTime(firstRoute, dt);
 numPoints = size(routePoints,1);
-visibilityGraph = fcn_Visibility_3dGraphGlobal(routePoints(2:end-1,:), routePoints(1,:), routePoints(end,:), allSurfels, speedLimit, timeSpacePolytopes, dt);
+visibilityGraph = fcn_VGraph_3dGraphGlobal(routePoints(2:end-1,:), routePoints(1,:), routePoints(end,:), allSurfels, speedLimit, timeSpacePolytopes);
 % The graph has the points in the order: middle ones, start, finish
 orderedPoints = routePoints([2:numPoints-1 1 numPoints],:);
 [secondLength, secondRoute] = fcn_INTERNAL_planRoute(visibilityGraph, orderedPoints, numPoints-1, numPoints, 1:2);
@@ -73,7 +78,7 @@ fprintf(1,'First route: distance %.4f. After threadpulling: distance %.4f\n', fi
 axesHandle = fcn_INTERNAL_plotRoute(1, timeSpacePolytopes, start, finish, firstRoute, ...
     sprintf('Threadpulling: distance %.4f, then %.4f', firstLength, secondLength));
 plot3(axesHandle, routePoints(:,1), routePoints(:,2), routePoints(:,3), 'm+', 'MarkerSize',8, 'LineWidth',1.5, 'DisplayName','Points along the route');
-plot3(axesHandle, secondRoute(:,1), secondRoute(:,2), secondRoute(:,3), ':', 'Color',[0.85 0.325 0.098], 'LineWidth',3, 'DisplayName','Route after threadpulling');
+plot3(axesHandle, secondRoute(:,1), secondRoute(:,2), secondRoute(:,3), '-', 'Color',[0.85 0.325 0.098], 'LineWidth',1.5, 'DisplayName','Route after threadpulling');
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -93,9 +98,9 @@ function fcn_INTERNAL_checkSetup
 if ~exist('fcn_Timespace_makeFacetsFromVerts','file')
     error('Run script_demo_Timespace first, from the repo root: it puts this repo''s folders on the path.');
 end
-if ~exist('fcn_Visibility_3dGraphGlobal','file')
-    error(['This study needs the 3D visibility graph, fcn_Visibility_3dGraphGlobal, which Timespace does ' ...
-        'not install. See Studies/README.md, "What the studies need".']);
+if ~exist('fcn_VGraph_3dGraphGlobal','file')
+    error(['This study needs the 3D visibility graph, fcn_VGraph_3dGraphGlobal, of the VGraph library, which Timespace does ' ...
+        'not install. See Studies/README.md, "What the studies need", for how to get it.']);
 end
 end % Ends fcn_INTERNAL_checkSetup
 

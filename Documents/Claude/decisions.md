@@ -38,3 +38,8 @@ Affects: W002, W005.
 Q010 (A): the four leftover Templates files come out of `Documents/`.
 Why: the originals are in Templates.
 Affects: W002, W007.
+
+## D005 · 2026-12-27, asked 01:38 ET · Sean Brennan
+Q011 (A): Claude may download VGraph_v2026_12_26 with IVSG's installer, with the libraries it needs (354 MB in all), into Claude's work folder, to test the four studies.
+Why: the studies call VGraph's 3D visibility graph.
+Affects: W006.

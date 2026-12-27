@@ -17,7 +17,7 @@
 
 ## Purpose
 Makes moving obstacles into solid shapes in x, y and time, so that a planner can find a path past them, for IVSG's path planners. (from the request REQ_BoundedAStar_W031, 2026-12-26)
-State: seven functions, one demo and four studies; no release yet (W004). (from the file list)
+State: seven functions, one demo and four studies; first release Timespace_2026_12_27. (from README.md, "Release notes")
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -33,6 +33,7 @@ State: seven functions, one demo and four studies; no release yet (W004). (from 
 
 ## Layout (only what differs from the profile's standard)
 - Studies: research scripts that plan routes past moving obstacles; on the path, not function tests. (from Studies/README.md)
+
 ## Single sources ("one list in one place")
 - The demos in the menu: `demoList` in the main demo script, its EDIT HERE block. (from script_demo_Timespace.m)
 - The libraries this repo needs: `dependencies.json`. What only the studies need: `Studies/README.md`. (from script_demo_Timespace.m, Studies/README.md)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
@@ -45,7 +46,7 @@ State: seven functions, one demo and four studies; no release yet (W004). (from 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - BoundedAStar (read only from here): where the seven functions come from. Its studies call them, so it installs this repo's releases later. (from REQ_BoundedAStar_W031)
-- VGraph: is getting `fcn_Visibility_3dGraphGlobal`, which the four studies call (W006). It is not in `dependencies.json`, since only the studies need it. (from Studies/README.md)
+- VGraph (VGraph_v2026_12_26 or newer): has `fcn_VGraph_3dGraphGlobal`, which the four studies call. It is not in `dependencies.json`, since only the studies need it. (from Studies/README.md)
 - MapGen: makes maps of obstacles that these functions take. Not needed here (Sean, D003).
 
 ## Glossary
@@ -56,7 +57,7 @@ State: seven functions, one demo and four studies; no release yet (W004). (from 
 
 ## Gotchas
 - A demo run from the menu saves `Data/answersSoFar_Timespace_demo.mat` (git-ignored). (from script_demo_Timespace.m, Functions/fcn_Timespace_demoMenu.m)
-- Three studies use several GB of memory: run them one at a time. (from Studies/README.md)
+- The release check runs each test section alone, so each defines the variables it uses (L001). (from Documents/Claude/work_queue.md)
 - The release check, and any demo run once `dependencies.json` lists a library, downloads into `Utilities/` and can replace `Installer/fcn_DebugTools_autoInstallRepos.m`. (from script_demo_Timespace.m, Installer/fcn_DebugTools_autoInstallRepos.m:1261, :1625)
 - `Data/baseline_BoundedAStar_2026_12_26.mat` is a record of the old results, faults included: never remake it to make a test pass. (from Data/README_DATA.md)
 - `fcn_INTERNAL_clearUtilitiesFromPathAndFolders` deletes `Utilities/`; its call is switched off by `if 1==0`. (from script_demo_Timespace.m)

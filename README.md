@@ -115,7 +115,7 @@ The following are the top level directories within the repository:
 
 The functions, tests and demos need only MATLAB: dependencies.json is `[]`.
 
-The four studies also need the 3D visibility graph, `fcn_Visibility_3dGraphGlobal`. It is not installed by this repo: see [Studies/README.md](Studies/README.md).
+The four studies also need the [VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) library, for its 3D visibility graph. It is not installed by the demo: [Studies/README.md](Studies/README.md) says how to get it.
 
 <a href="#pathplanning_gridfreepathplanners_timespace">Back to top</a>
 
@@ -253,9 +253,48 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Release notes
 
-No release yet. The notes of the first one are in progress, in the revision history of script_demo_Timespace.m.
+Releases are listed newest first. How to make a release, and how to bring the repo up to a newer template: the README of [Errata_MATLAB_Templates](https://github.com/ivsg-psu/Errata_MATLAB_Templates). This repo follows template v1.10.
 
-How to make a release, and how to bring the repo up to a newer template: the README of [Errata_MATLAB_Templates](https://github.com/ivsg-psu/Errata_MATLAB_Templates). This repo follows template v1.10.
+### Timespace_2026_12_27: the first release
+
+Turns moving obstacles into solid shapes in x, y and time, so that a planner can find a path past them. Needs only MATLAB (tested on R2025b).
+
+**What's new**
+
+* **Shapes from a map.** `fcn_Timespace_makePolyhedraFromPolygons` sets flat obstacles in motion, `fcn_Timespace_makeFacetsFromVerts` finds the faces of the shapes they make in x, y and time, and `fcn_Timespace_makeSurfelsFromFacets` cuts those into triangles for a planner to check.
+* **More points.** `fcn_Timespace_interpolatePolytopesInTime` adds corners between the times given; `fcn_Timespace_interpolateRouteInTime` and `fcn_Timespace_interpolateRouteSpatially` add points to a route.
+* **Animation.** `fcn_Timespace_animatePathPlan` saves a GIF of a route past the moving obstacles.
+* **A demo to step through.** Run `script_demo_Timespace` and choose Demo 1.
+* **Four studies** that plan routes past moving obstacles. They also need the VGraph library, release VGraph_v2026_12_26 or newer: see [Studies/README.md](Studies/README.md).
+
+**Fixed.** The functions come from BoundedAStar. These faults were found and fixed on the way; each has a test (B001 to B009 in the test scripts):
+
+* **Routes keep all their points.** `interpolateRouteInTime` could lose the last point (B001); `interpolateRouteSpatially` could lose the start (B003), or the second visit to a point (B004).
+* **A route in two places at one time is now an error.** Before, the whole route was silently put at its first point (B002).
+* **Points are no farther apart than asked** in `interpolateRouteSpatially` (B003).
+* **No obstacle moves farther than the limit.** Before, it could move 1.41 times as far (B005).
+* **The order of the corner rows no longer matters** in `makeFacetsFromVerts` (B006).
+* **The animation leaves your other figures open** (B007), and takes any route time, not only the obstacles' own (B008).
+* **A wall of two corners works** in `makeSurfelsFromFacets` (B009).
+
+**How to update from BoundedAStar.** Change the names in your calls. The inputs and their order are the same, and the figure number can still be the last input.
+
+| In BoundedAStar | Here |
+|---|---|
+| `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` | `fcn_Timespace_makePolyhedraFromPolygons` |
+| `fcn_BoundedAStar_makeFacetsFromVerts` | `fcn_Timespace_makeFacetsFromVerts` |
+| `fcn_BoundedAStar_makeTriangularSurfelsFromFacets` | `fcn_Timespace_makeSurfelsFromFacets` |
+| `fcn_BoundedAStar_interpolatePolytopesInTime` | `fcn_Timespace_interpolatePolytopesInTime` |
+| `fcn_BoundedAStar_interpolateRouteInTime` | `fcn_Timespace_interpolateRouteInTime` |
+| `fcn_BoundedAStar_interpolateRouteSpatially` | `fcn_Timespace_interpolateRouteSpatially` |
+| `fcn_BoundedAStar_animateTimespacePathPlan` | `fcn_Timespace_animatePathPlan` |
+
+**What may break**
+
+* **Different numbers where a fault is fixed:** more points from the two route functions, and shorter motions for obstacles that moved too far. In all other recorded cases the results are the same as before.
+* **An existing GIF is not replaced** unless you add `Overwrite=true`. Before, a window asked.
+* **Plots name no units.** Any units work, as long as all inputs agree.
+* **Wrong inputs stop with a clear error,** for example a corner that is missing at one of the times.
 
 <a href="#pathplanning_gridfreepathplanners_timespace">Back to top</a>
 

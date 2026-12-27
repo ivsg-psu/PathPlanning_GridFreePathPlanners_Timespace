@@ -23,14 +23,9 @@
 % full below. At release time, CUT its entry (not copy) into README.md,
 % "Release notes", and leave one line here in its place.
 %
-% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - First version: seven functions and their tests from BoundedAStar,
-%   % renamed, with nine faults fixed (B001 to B009: each has a BUG case in
-%   % the function's test script)
-%   % * fcn_Timespace_makePolyhedraFromPolygons, makeFacetsFromVerts,
-%   %   % makeSurfelsFromFacets, interpolatePolytopesInTime,
-%   %   % interpolateRouteInTime, interpolateRouteSpatially, animatePathPlan
-% - One demo, movingWall, and four studies from BoundedAStar
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - First release, from BoundedAStar's timespace functions: see README.md,
+%   % "Release notes", release Timespace_2026_12_27
 
 % TO-DO:
 %
