@@ -1,0 +1,52 @@
+# GITIGNORE template for MATLAB and SIMULINK
+# Windows default autosave extension
+*.asv
+
+# OSX / *nix default autosave extension
+*.m~
+
+# Compiled MEX binaries (all platforms)
+*.mex*
+
+# Packaged app and toolbox files
+*.mlappinstall
+*.mltbx
+
+# Generated helpsearch folders
+helpsearch*/
+
+# Simulink code generation folders
+slprj/
+sccprj/
+
+# Matlab code generation folders
+codegen/
+
+# Simulink autosave extension
+*.autosave
+
+# Simulink cache files
+*.slxc
+
+# Octave session info
+octave-workspace
+
+# Folders
+Utilities/
+# Large data, backed up internally, never committed
+LargeData/
+
+# Office lock files
+~$*
+
+# The demo menu's memory of which demos were shown (one per computer)
+Data/answersSoFar_*.mat
+
+# --- Claude_BrennanStarterKit (core) ---
+# Personal Claude notes and settings for this repo (one per computer and person)
+CLAUDE.local.md
+.claude/settings.local.json
+# Office lock files of documents open in Word/PowerPoint/Excel
+# Large data: over 20 MB, never committed (KIT-D006)
+# Permission-prompt log (KIT-D048): commands as typed, kept on this computer
+Documents/Claude/permission_requests.tsv
