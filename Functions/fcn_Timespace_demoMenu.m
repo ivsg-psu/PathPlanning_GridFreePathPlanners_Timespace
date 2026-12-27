@@ -1,5 +1,5 @@
-function menuResult = fcn_Templates_demoMenu(demoList, options)
-% fcn_Templates_demoMenu
+function menuResult = fcn_Timespace_demoMenu(demoList, options)
+% fcn_Timespace_demoMenu
 % Shows a repo's demos as a menu in one figure: one button per demo, with
 % its title and about how long it takes. Clicking a demo runs it (in the
 % base workspace, so its results stay there), marks it "shown", and
@@ -12,16 +12,16 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 % It needs nothing outside base MATLAB. It replaces the Command Window
 % menu that used fcn_DebugTools_menuManageSelections (Templates W034, D024).
 % Another repo copies it renamed fcn_<Repo>_demoMenu, with its error IDs
-% renamed too, as for fcn_Templates_demoPanels.
+% renamed too, as for fcn_Timespace_demoPanels.
 %
 % The menu waits in a loop, and runs each chosen demo from that loop (not
 % from inside a button's callback), so a demo that waits for its own
-% figure (fcn_Templates_demoPanels does) never runs inside the menu's
+% figure (fcn_Timespace_demoPanels does) never runs inside the menu's
 % callback.
 %
 % FORMAT:
 %
-%       menuResult = fcn_Templates_demoMenu(demoList, ...
+%       menuResult = fcn_Timespace_demoMenu(demoList, ...
 %           (MenuTitle=menuTitle), (FigureTag=figureTag), ...
 %           (MemoryFile=memoryFile), (Responses=responses), ...
 %           (WaitForChoice=waitForChoice), (FigNum=figNum))
@@ -43,7 +43,7 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %
 %      FigureTag: the Tag of the menu's figure. If a figure with this Tag
 %      is open, it is reused (cleared). Default is
-%      'fcn_Templates_demoMenu'.
+%      'fcn_Timespace_demoMenu'.
 %
 %      MemoryFile: a .mat file that keeps the "shown" marks between runs
 %      (read at the start, written after each change). Default is '' (no
@@ -86,19 +86,19 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %
 % DEPENDENCIES:
 %
-%      fcn_Templates_demoIcon (this repo; nothing outside base MATLAB)
+%      fcn_Timespace_demoIcon (this repo; nothing outside base MATLAB)
 %
 % EXAMPLES:
 %
 %       % Two demos: the scripts must be on the path
 %       demoList = {
-%           'script_demo_Templates_measurePath', 'Measure a path', 'about 15 s';
-%           'script_demo_Templates_fastMode',    'Fast mode',      'about 10 s'};
-%       fcn_Templates_demoMenu(demoList, MenuTitle='Templates demos');
+%           'script_demo_Timespace_movingWall', 'Measure a path', 'about 15 s';
+%           'script_demo_Timespace_fastMode',    'Fast mode',      'about 10 s'};
+%       fcn_Timespace_demoMenu(demoList, MenuTitle='Timespace demos');
 %
 %       See the script:
-%       script_test_fcn_Templates_demoMenu for a full test suite, and the
-%       demo menu in script_demo_Templates.
+%       script_test_fcn_Timespace_demoMenu for a full test suite, and the
+%       demo menu in script_demo_Timespace.
 %
 % This function was written on 2026_12_16 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
@@ -138,6 +138,10 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %   % fcn_Templates_demoPanels opens each demo beside the menu, not over it
 %   % (B005)
 
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from Templates (template v1.10) into Timespace, renamed. No other
+%   % change
+
 % TO-DO:
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu
@@ -149,11 +153,11 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 % option defaults: it has no class, size, or validator checks, so it
 % adds little time to each call. The real input checks are in the
 % gated section below, which can be skipped with FigNum=-1 or with
-% the MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS environment variable.
+% the MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS environment variable.
 arguments
     demoList
     options.MenuTitle = 'Demos'                       % Top line and figure name
-    options.FigureTag = 'fcn_Templates_demoMenu'      % Tag of the menu's figure
+    options.FigureTag = 'fcn_Timespace_demoMenu'      % Tag of the menu's figure
     options.MemoryFile = ''                           % .mat file for the shown marks; '' for none
     options.Responses = ''                            % Answers given in advance, separated by |
     options.WaitForChoice = true                      % Wait for choices until the menu is closed
@@ -173,11 +177,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS");
-    MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG = getenv("MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS);
+    MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS");
+    MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG = getenv("MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -210,18 +214,18 @@ if 0==flag_max_speed
 
         % Check the list: N x 3 cells of text, N at least 1
         if ~iscell(demoList) || isempty(demoList) || size(demoList,2)~=3 || ~all(cellfun(@(x) ischar(x) || isstring(x), demoList(:)))
-            error('Templates:demoMenu:badList','demoList must be an N x 3 cell array of text: script name, title, about how long.');
+            error('Timespace:demoMenu:badList','demoList must be an N x 3 cell array of text: script name, title, about how long.');
         end
 
         % Check the options
         if ~(ischar(options.Responses) || isstring(options.Responses))
-            error('Templates:demoMenu:badOption','The Responses option must be text, such as ''3|q''.');
+            error('Timespace:demoMenu:badOption','The Responses option must be text, such as ''3|q''.');
         end
         if ~(ischar(options.MemoryFile) || isstring(options.MemoryFile))
-            error('Templates:demoMenu:badOption','The MemoryFile option must be text: a file name, or '''' for none.');
+            error('Timespace:demoMenu:badOption','The MemoryFile option must be text: a file name, or '''' for none.');
         end
         if ~isscalar(options.WaitForChoice)
-            error('Templates:demoMenu:badOption','The WaitForChoice option must be true or false.');
+            error('Timespace:demoMenu:badOption','The WaitForChoice option must be true or false.');
         end
     end
 end
@@ -285,7 +289,7 @@ set(menuFigure, 'CloseRequestFcn', @(figureHandle, ~) fcn_INTERNAL_closeRequest(
 fcn_INTERNAL_render(menuFigure);
 
 % Demos run from this menu open their figures beside it, not over it, so
-% its Close stays in reach (fcn_Templates_demoPanels reads this; removed
+% its Close stays in reach (fcn_Timespace_demoPanels reads this; removed
 % when this function returns; bug B005)
 setappdata(groot, 'demoMenuFigure', menuFigure);
 removeMenuFigure = onCleanup(@() fcn_INTERNAL_removeGrootData('demoMenuFigure'));
@@ -293,7 +297,7 @@ removeMenuFigure = onCleanup(@() fcn_INTERNAL_removeGrootData('demoMenuFigure'))
 demosRun = {};
 
 % The menu session's playing speed: demos run from this menu start at the
-% speed last set in any of them (fcn_Templates_demoPanels reads and writes
+% speed last set in any of them (fcn_Timespace_demoPanels reads and writes
 % it); it starts at 1.0x and is removed when this function returns
 % (Sean, Q056 A)
 setappdata(groot, 'demoPanelsSessionSpeed', 1);
@@ -442,12 +446,12 @@ uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [15 
     'TooltipString', sprintf('Play demos 1 to %.0f in order, skipping those already shown (key a)', numDemos), ...
     'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), 'a'));
 uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [135 88 42 36], ...
-    'String', '', 'CData', fcn_Templates_demoIcon('startOver', SizePixels=22, BackgroundColor=buttonColor), ...
+    'String', '', 'CData', fcn_Timespace_demoIcon('startOver', SizePixels=22, BackgroundColor=buttonColor), ...
     'UserData', 'startOver', 'BackgroundColor', buttonColor, 'Tag', 'demoMenu_startOver', ...
     'TooltipString', 'Start over: clear the checks (key s)', ...
     'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), 's'));
 uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [figureWidth-56 10 44 40], ...
-    'String', '', 'CData', fcn_Templates_demoIcon('close', SizePixels=22, BackgroundColor=buttonColor), ...
+    'String', '', 'CData', fcn_Timespace_demoIcon('close', SizePixels=22, BackgroundColor=buttonColor), ...
     'UserData', 'close', 'BackgroundColor', buttonColor, 'Tag', 'demoMenu_close', ...
     'TooltipString', 'Close the menu (q or Escape)', ...
     'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), 'q'));
@@ -461,9 +465,9 @@ uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [15 10 fig
     'BackgroundColor', backgroundColor, 'Tag', 'demoMenu_help');
 
 % The marks' icons, drawn once
-markIcons.check = fcn_Templates_demoIcon('check', SizePixels=20, Color=[0.23 0.43 0.07], BackgroundColor=backgroundColor);
-markIcons.run = fcn_Templates_demoIcon('run', SizePixels=20, Color=[0.23 0.43 0.07], BackgroundColor=backgroundColor);
-markIcons.blank = fcn_Templates_demoIcon('blank', SizePixels=20, BackgroundColor=backgroundColor);
+markIcons.check = fcn_Timespace_demoIcon('check', SizePixels=20, Color=[0.23 0.43 0.07], BackgroundColor=backgroundColor);
+markIcons.run = fcn_Timespace_demoIcon('run', SizePixels=20, Color=[0.23 0.43 0.07], BackgroundColor=backgroundColor);
+markIcons.blank = fcn_Timespace_demoIcon('blank', SizePixels=20, BackgroundColor=backgroundColor);
 setappdata(menuFigure, 'demoMenuMarkIcons', markIcons);
 end % Ends fcn_INTERNAL_makeControls
 
@@ -582,7 +586,7 @@ switch thisChoice
         if ~isnan(demoNumber) && demoNumber==round(demoNumber) && demoNumber>=1 && demoNumber<=numDemos
             demosRun = fcn_INTERNAL_runDemo(menuFigure, demoNumber, demosRun);
         else
-            error('Templates:demoMenu:badChoice','"%s" is not a choice of this menu: a demo''s number, '''' (Enter), a, s or q.', thisChoice);
+            error('Timespace:demoMenu:badChoice','"%s" is not a choice of this menu: a demo''s number, '''' (Enter), a, s or q.', thisChoice);
         end
 end
 % Close pressed while a demo ran: the menu closes now (bug B005)

@@ -8,7 +8,7 @@
 **This file and `Documents/Claude/` are this project's rules and record.** Nothing else holds project rules (no copies in a Claude app project, no stray how-we-work files). If another document disagrees with this one, say so to the user.
 
 ## Never open   <!-- KIT-D042. Files and folders Claude must never read, search, copy or check, even when asked indirectly. Each line here ALSO gets deny rules in .claude/settings.json, so Claude Code enforces it: "Read(/<path>)", "Edit(/<path>)" and "Bash(*<distinctive part of the name>*)" (a single leading / means "from the repo root"; use /<folder>/** for a whole folder). Never "//C:/...": with the colon it matches nothing (sandbox test 2026-12-07). The Read rule stops Claude's file tools and cat; only the Bash rule stops Windows type and Get-Content; the rule in the global CLAUDE.md covers everything else (scripts, MATLAB, wildcard names). Delete this section only if the repo has no such files. -->
-- (none: the Kit's assumption on 2026-12-26, told to Sean; not confirmed yet, Q001)
+- (none: Sean Brennan, 2026-12-26, Q001 A)
 
 ## Git
 - GitHub: ivsg-psu/PathPlanning_GridFreePathPlanners_Timespace
@@ -17,7 +17,7 @@
 
 ## Purpose
 Makes moving obstacles into solid shapes in x, y and time, so that a planner can find a path past them, for IVSG's path planners. (from the request REQ_BoundedAStar_W031, 2026-12-26)
-State: its own seven functions, `fcn_Timespace_...`, are here and tested; the README, main demo and demos are still Templates' (W002). (from the file list)
+State: seven functions, one demo and four studies; no release yet (W004). (from the file list)
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -26,27 +26,29 @@ State: its own seven functions, `fcn_Timespace_...`, are here and tested; the RE
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: run `script_demo_Templates.m` in the repo's root folder; it sets the path and opens a menu of demos. (from script_demo_Templates.m:145-248)
-- One test: after the demo has set the path, run `script_test_fcn_<Repo>_<name>`. (from README.md, "General Usage")
-- All tests: the demo's section "Check if repo is ready for release", switched off by `if 1==0`; it downloads DebugTools first. (from script_demo_Templates.m:171-182)
+- Demo: run `script_demo_Timespace.m` in the repo's root folder; it sets the path and opens a menu of demos. (from script_demo_Timespace.m)
+- One test: after the demo has set the path, run `script_test_fcn_Timespace_<name>`. (from README.md, "General Usage")
+- All tests: the demo's section "Check if repo is ready for release", switched off by `if 1==0`; it downloads DebugTools first. The ten test scripts take about 2 minutes, `demoPanels` most of it. (from script_demo_Timespace.m; timed 2026-12-26)
 - Claude runs MATLAB hidden, by `matlab -batch` (skill `matlab-from-claude` §4).
 
 ## Layout (only what differs from the profile's standard)
-- Nothing differs. The files named `..._Templates_...` are Templates' examples, not this repo's own (W002). (from the file list)
+- Studies: research scripts that plan routes past moving obstacles; on the path, not function tests. (from Studies/README.md)
+- `Documents/Documentation_Templates_*.md` and `Documents/ExampleTemplatePowerpoint.pptx` are Templates' own (Q010). (from the file list)
 
 ## Single sources ("one list in one place")
-- The demos in the menu: `demoList` in the main demo script, its EDIT HERE block. (from script_demo_Templates.m:218-228)
-- The libraries this repo needs: `dependencies.json`. (from script_demo_Templates.m:119-121)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
+- The demos in the menu: `demoList` in the main demo script, its EDIT HERE block. (from script_demo_Timespace.m)
+- The libraries this repo needs: `dependencies.json`. What only the studies need: `Studies/README.md`. (from script_demo_Timespace.m, Studies/README.md)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
-- Units UNCONFIRMED, waiting on Sean (Q003): the functions take any units as long as all inputs agree (draft); in BoundedAStar their plot labels said km and min. (from the seven functions)
+- Any units, as long as all inputs agree; plots name none (Sean, D003).
+- Optional inputs work by position and by name (Sean, D003).
 - A point is x, y, t (time is the third axis); a corner of an obstacle has its number in a fourth column, the same number at every time. (from `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons.m`:36-38, in BoundedAStar)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - BoundedAStar (read only from here): where the seven functions come from. Its studies call them, so it installs this repo's releases later. (from REQ_BoundedAStar_W031)
-- VGraph: is to get `fcn_Visibility_3dGraphGlobal`, which calls `interpolatePolytopesInTime`, so it will need this repo. (from BoundedAStar's `Documentation_BoundedAStar_functionMoves.md`:164)
-- MapGen: makes maps of obstacles that these functions take. Not installed or needed here (draft, Q007). (from the seven functions)
+- VGraph: is getting `fcn_Visibility_3dGraphGlobal`, which the four studies call (W006). It is not in `dependencies.json`, since only the studies need it. (from Studies/README.md)
+- MapGen: makes maps of obstacles that these functions take. Not needed here (Sean, D003).
 
 ## Glossary
 - timespace: the space of x, y and time; a moving flat obstacle is a solid shape in it. (from BoundedAStar's README3D.md)
@@ -55,7 +57,8 @@ State: its own seven functions, `fcn_Timespace_...`, are here and tested; the RE
 - surfel: a triangle, nine numbers x1 y1 t1 x2 y2 t2 x3 y3 t3; facets are cut into these. (from `fcn_BoundedAStar_makeTriangularSurfelsFromFacets.m`:36-39, in BoundedAStar)
 
 ## Gotchas
-- A demo run from the menu saves `Data/answersSoFar_Templates_demo.mat` (git-ignored). (from script_demo_Templates.m:241, Functions/fcn_Templates_demoMenu.m:651)
-- The release check, and any demo run once `dependencies.json` lists a library, downloads into `Utilities/` and can replace `Installer/fcn_DebugTools_autoInstallRepos.m`. (from script_demo_Templates.m:175-182, Installer/fcn_DebugTools_autoInstallRepos.m:1261, :1625)
+- A demo run from the menu saves `Data/answersSoFar_Timespace_demo.mat` (git-ignored). (from script_demo_Timespace.m, Functions/fcn_Timespace_demoMenu.m)
+- Three studies use several GB of memory: run them one at a time. (from Studies/README.md)
+- The release check, and any demo run once `dependencies.json` lists a library, downloads into `Utilities/` and can replace `Installer/fcn_DebugTools_autoInstallRepos.m`. (from script_demo_Timespace.m, Installer/fcn_DebugTools_autoInstallRepos.m:1261, :1625)
 - `Data/baseline_BoundedAStar_2026_12_26.mat` is a record of the old results, faults included: never remake it to make a test pass. (from Data/README_DATA.md)
-- `fcn_INTERNAL_clearUtilitiesFromPathAndFolders` deletes `Utilities/`; its call is switched off by `if 1==0`. (from script_demo_Templates.m:150-152, :290)
+- `fcn_INTERNAL_clearUtilitiesFromPathAndFolders` deletes `Utilities/`; its call is switched off by `if 1==0`. (from script_demo_Timespace.m)

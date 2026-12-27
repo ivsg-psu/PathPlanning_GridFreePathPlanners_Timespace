@@ -8,10 +8,19 @@ IVSG template: README_DATA v1.0 (2026-11-29)
 | File | What it holds | Used by |
 |---|---|---|
 | `baseline_BoundedAStar_2026_12_26.mat` (29 KB) | what the timespace functions gave in BoundedAStar, before they moved here and before any fault was fixed | test case 20001 of the test scripts of `makePolyhedraFromPolygons`, `makeFacetsFromVerts`, `makeSurfelsFromFacets`, `interpolatePolytopesInTime` and `interpolateRouteInTime` |
+| `shrunk_polytopes.mat` (5 KB) | a map of 20 flat obstacles, `shrunk_polytopes`, made with MapGen (Steve Harnett, 2023) | the studies obstacleField and goalSortingHeuristic |
+| `threadpulling_polytopes.mat` (16 KB) | the same 20 obstacles in motion, `time_space_polytopes`, with their faces | the study threadpulling |
 
-It is a record: do not change it. Where a function gives something else on purpose now, its test says so and names the bug (B001, B005).
+The last two are unchanged copies from BoundedAStar's `Test_Fixtures/`. The map was made with these lines (from the studies' comments; not run again):
 
-## How the file was made
+```matlab
+tiled_polytopes = fcn_MapGen_haltonVoronoiTiling([1,20],[1 1]);
+shrunk_polytopes = fcn_MapGen_polytopesShrinkToRadius(tiled_polytopes, 0.05, 0.002, 0.0001);
+```
+
+The baseline file is a record: do not change it. Where a function gives something else on purpose now, its test says so and names the bug (B001, B005).
+
+## How the baseline file was made
 
 On 2026-12-26, with MATLAB R2025b, by the untouched copies of the functions (this repo's commit `ed45346`; BoundedAStar's branch `claude/2026-12-26-after-release`, commit `dd374e3`).
 

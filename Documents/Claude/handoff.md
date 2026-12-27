@@ -1,13 +1,13 @@
 # Handoff — 2026-12-26
-Was doing: moved the seven timespace functions in from BoundedAStar, brought them into the template form, and fixed nine faults (W001, W003: finished).
-Where they came from: BoundedAStar, branch claude/2026-12-26-after-release, commit dd374e3, folder Functions/ToVisibility3D/. Checked: all 14 files equal the ones in BoundedAStar's git index at that time.
+Was doing: applied Sean's answers (D003): README, main demo, the movingWall demo, the four studies; Templates' examples out (W002, W005: finished).
+Where the code came from: BoundedAStar, branch claude/2026-12-26-after-release, commit dd374e3: functions from Functions/ToVisibility3D/, studies from Studies/, two maps from Test_Fixtures/, nine pictures from Images/.
 Branch: claude/2026-12-26-kit-add (setup and move-in). Pushed; no merge asked for. Commits: see git log.
 Files touched (uncommitted): none
 Running now: nothing
-Next step: when Sean's answers arrive, W005 (confirm the drafts), then W002 (README, main demo, a timespace demo, Templates' examples out), then the release (W004).
-Open questions: Q001 to Q007 and Q009 in work_queue.md; the Kit asks Sean and passes the answers back.
-Waiting on the user: the same eight questions
-Gotchas found this session: script_demo_Templates.m still sets Templates' debug flags, not MATLABFLAG_TIMESPACE_...; until W002 the functions use their own defaults (input checks on).
-Not checked: the new functions together with VGraph's 3D visibility graph and BoundedAStar's planner.
+Next step: when Sean has seen the demo (T001) and answered Q010, prepare the first release (W004; skill merge-and-release).
+Open questions: Q010 in work_queue.md (four leftover Templates files)
+Waiting on the user: T001, Q010
+Gotchas found this session: three studies use several GB of memory each; run them one at a time. They call BoundedAStar's copy of the 3D visibility graph until VGraph has a release with it (W006). VGraph's session was asked for the new name; no answer yet.
+Not checked: the demo on a real screen (only hidden runs); the release check of the main demo (it downloads DebugTools).
 Commit message ready: none
-Context not carried over: Claude's scripts for the baseline and the comparison are in the work folder Project_Timespace\scratch.
+Context not carried over: Claude's scripts for the comparisons are in the work folder Project_Timespace\scratch.

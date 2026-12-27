@@ -1,5 +1,5 @@
-% script_test_fcn_Templates_demoMenu.m
-% tests fcn_Templates_demoMenu.m
+% script_test_fcn_Timespace_demoMenu.m
+% tests fcn_Timespace_demoMenu.m
 %
 % IVSG template: test script v1.2 (2026-12-12)
 
@@ -18,6 +18,10 @@
 %   % 20010 (Close during Play all stops it), 20011 (the menu window's x
 %   % closes the running demo too), 20012 (a panel demo opens beside the
 %   % menu): PlotRoad bug B005
+
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from Templates (template v1.10) into Timespace, renamed. No other
+%   % change
 
 % TO-DO:
 %
@@ -71,7 +75,7 @@ evalin('base', 'clear demoTestRecord');
 %   Responses    - for automatic testing only: the answers a person would
 %                  give (2 runs the second demo, q closes the menu). Leave
 %                  it out and the menu waits for clicks.
-menuResult = fcn_Templates_demoMenu(testDemoList, MenuTitle='Test demos', Responses='2|q');
+menuResult = fcn_Timespace_demoMenu(testDemoList, MenuTitle='Test demos', Responses='2|q');
 
 % For automatic testing only: check the results
 assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_beta'}));
@@ -104,7 +108,7 @@ titleString = sprintf('TEST case: The menu''s buttons, marks and help line');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 [testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
-menuResult = fcn_Templates_demoMenu(testDemoList, MenuTitle='Test demos', WaitForChoice=false, FigNum=figNum);
+menuResult = fcn_Timespace_demoMenu(testDemoList, MenuTitle='Test demos', WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
 % Layout M2 (D028): the title only; one row per demo, "Demo <n>: ...",
 % left-justified; play all shows 1 -> 2; start over and Close are icons
@@ -150,7 +154,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 evalin('base', 'clear demoTestRecord');
 % Three Enters: demo 1, demo 2, then (all shown) close
-printedText = evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''||'');');
+printedText = evalc('menuResult = fcn_Timespace_demoMenu(testDemoList, Responses=''||'');');
 assert(isequal(menuResult.DemosRun, testDemoFiles));
 assert(all(menuResult.Shown));
 assert(isequal(evalin('base','demoTestRecord'), {'A1','B2'}));
@@ -166,11 +170,11 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 [testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 evalin('base', 'clear demoTestRecord');
-evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''1|s|a|q'');');
+evalc('menuResult = fcn_Timespace_demoMenu(testDemoList, Responses=''1|s|a|q'');');
 assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_alpha','script_demo_TestMenu_alpha','script_demo_TestMenu_beta'}));
 assert(all(menuResult.Shown));
 % Play all after demo 2 only: runs demo 1 alone
-evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''2|a'');');
+evalc('menuResult = fcn_Timespace_demoMenu(testDemoList, Responses=''2|a'');');
 assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_beta','script_demo_TestMenu_alpha'}));
 
 %% TEST case: The memory file keeps the shown marks between runs
@@ -182,12 +186,12 @@ if isfile(memoryFile)
     delete(memoryFile); % for automatic testing only: start with no memory
 end
 
-evalc('fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
+evalc('fcn_Timespace_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
 savedMemory = load(memoryFile, 'shownScripts');
 assert(isequal(savedMemory.shownScripts, {'script_demo_TestMenu_beta'}));
 % Opened again: demo 2 is done (dark grey row, thin outline, a green
 % check), demo 1 is next (bold blue outline)
-menuResult = fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, WaitForChoice=false, FigNum=figNum);
+menuResult = fcn_Timespace_demoMenu(testDemoList, MemoryFile=memoryFile, WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
 assert(isequal(menuResult.Shown, [false; true]));
 assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'UserData'), 'done'));
@@ -200,12 +204,12 @@ assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_status'),'String'), 'Status
 % its Tag, reuse it, and close it, as one menu should)
 assert(isequal(get(menuFigure,'Number'),figNum));
 % Start over empties the file too
-evalc('fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''s'');');
+evalc('fcn_Timespace_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''s'');');
 savedMemory = load(memoryFile, 'shownScripts');
 assert(isempty(savedMemory.shownScripts));
 % No memory file given: no file is read or written
 memoryBefore = dir(memoryFile);
-evalc('fcn_Templates_demoMenu(testDemoList, Responses=''1'');');
+evalc('fcn_Timespace_demoMenu(testDemoList, Responses=''1'');');
 assert(isequal(dir(memoryFile), memoryBefore));
 % A memory file made by something else (the old DebugTools menu used the
 % same name): read as no marks, with no warning, and rewritten at the
@@ -213,7 +217,7 @@ assert(isequal(dir(memoryFile), memoryBefore));
 answersSoFar = {'shown', ''}; % saved just below, as the old menu did
 save(memoryFile, 'answersSoFar');
 lastwarn('');
-printedText = evalc('menuResult = fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
+printedText = evalc('menuResult = fcn_Timespace_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
 assert(isempty(lastwarn) && ~contains(printedText, 'Warning'));
 assert(isequal(menuResult.Shown, [false; true]));
 savedMemory = load(memoryFile, 'shownScripts');
@@ -227,7 +231,7 @@ titleString = sprintf('TEST case: The keyboard does what the buttons do');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 [testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
-menuResult = fcn_Templates_demoMenu(testDemoList, WaitForChoice=false, FigNum=figNum);
+menuResult = fcn_Timespace_demoMenu(testDemoList, WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
 keyFcn = get(menuFigure, 'WindowKeyPressFcn');
 keyFcn(menuFigure, struct('Key','2','Character','2'));
@@ -255,7 +259,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 evalin('base', 'clear demoTestRecord');
 brokenList = [{'script_demo_TestMenu_broken', 'A demo that stops', 'about 1 s'}; testDemoList];
-printedText = evalc('menuResult = fcn_Templates_demoMenu(brokenList, Responses=''1|2|q'');');
+printedText = evalc('menuResult = fcn_Timespace_demoMenu(brokenList, Responses=''1|2|q'');');
 assert(contains(printedText, 'Demo 1 (script_demo_TestMenu_broken) stopped with an error:'));
 assert(contains(printedText, 'This test demo always stops here.'));
 assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_broken','script_demo_TestMenu_alpha'}));
@@ -269,7 +273,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 evalin('base', 'clear demoTestPeek');
 peekList = [{'script_demo_TestMenu_peek', 'A demo that looks at the menu', 'about 1 s'}; testDemoList];
-evalc('menuResult = fcn_Templates_demoMenu(peekList, Responses=''1|q'');');
+evalc('menuResult = fcn_Timespace_demoMenu(peekList, Responses=''1|q'');');
 demoTestPeek = evalin('base', 'demoTestPeek');
 assert(strcmp(demoTestPeek{1}, 'running'), 'the running demo''s mark is "%s"', demoTestPeek{1});
 assert(strcmp(demoTestPeek{2}, 'Status: running demo 1.'));
@@ -290,7 +294,7 @@ evalin('base', 'clear demoTestSpeeds');
 speedList = {'script_demo_TestMenu_speed', 'A demo that sets the speed', 'about 1 s'};
 % Run it twice from the menu: the first run starts at 1x and sets 3x; the
 % second starts at 3x
-evalc('fcn_Templates_demoMenu(speedList, Responses=''1|1|q'');');
+evalc('fcn_Timespace_demoMenu(speedList, Responses=''1|1|q'');');
 assert(isequal(evalin('base','demoTestSpeeds'), [1 3]), 'the speed did not carry to the next demo');
 % Once the menu closes, there is no session speed (a demo run on its own
 % starts at 1x)
@@ -304,15 +308,15 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 [testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 badCases = {
-    {{'only one column'}},                         'Templates:demoMenu:badList';
-    {testDemoList(:,1:2)},                         'Templates:demoMenu:badList';
-    {testDemoList, 'Responses', 3},                'Templates:demoMenu:badOption';
-    {testDemoList, 'Responses', 'x'},              'Templates:demoMenu:badChoice';
-    {testDemoList, 'Responses', '3'},              'Templates:demoMenu:badChoice'};
+    {{'only one column'}},                         'Timespace:demoMenu:badList';
+    {testDemoList(:,1:2)},                         'Timespace:demoMenu:badList';
+    {testDemoList, 'Responses', 3},                'Timespace:demoMenu:badOption';
+    {testDemoList, 'Responses', 'x'},              'Timespace:demoMenu:badChoice';
+    {testDemoList, 'Responses', '3'},              'Timespace:demoMenu:badChoice'};
 for ith_case = 1:size(badCases,1)
     flag_errored = false;
     try
-        fcn_Templates_demoMenu(badCases{ith_case,1}{:});
+        fcn_Timespace_demoMenu(badCases{ith_case,1}{:});
     catch ME
         flag_errored = true;
         assert(strcmp(ME.identifier, badCases{ith_case,2}));
@@ -341,7 +345,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 evalin('base', 'clear demoTestRecord demoTestQuitter');
 quitList = [{'script_demo_TestMenu_quitter', 'A demo during which the reader presses Close', 'about 1 s'}; testDemoList];
 % Play all: the quitter runs first and presses Close; the other two must not run
-evalc('menuResult = fcn_Templates_demoMenu(quitList, Responses=''a'');');
+evalc('menuResult = fcn_Timespace_demoMenu(quitList, Responses=''a'');');
 demoTestQuitter = evalin('base', 'demoTestQuitter');
 assert(strcmp(demoTestQuitter{1}, 'on'), 'Close was not active while the demo ran');
 assert(~demoTestQuitter{2}, 'pressing Close left the running demo''s figure open');
@@ -368,7 +372,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 evalin('base', 'clear demoTestRecord demoTestCloser');
 closerList = [{'script_demo_TestMenu_closer', 'A demo during which the reader closes the menu window', 'about 1 s'}; testDemoList];
-evalc('menuResult = fcn_Templates_demoMenu(closerList, Responses=''a'');');
+evalc('menuResult = fcn_Timespace_demoMenu(closerList, Responses=''a'');');
 demoTestCloser = evalin('base', 'demoTestCloser');
 assert(~demoTestCloser{1}, 'closing the menu window left the running demo''s figure open');
 assert(~demoTestCloser{2}, 'the menu window did not close');
@@ -385,7 +389,7 @@ assert(~any(figHandles==figNum));
 % Bug B005 (Sean, 2026-12-17 04:08): "it allows each demo figure to be
 % plotted on top of the main demo panel, and so there's no way to get to
 % the main demo panel". The test demo script_demo_TestMenu_beside plays
-% one panel through fcn_Templates_demoPanels and records both figures'
+% one panel through fcn_Timespace_demoPanels and records both figures'
 % places and the screens.
 figNum = 20012;
 titleString = sprintf('TEST case: A panel demo run from the menu opens beside the menu, not over it');
@@ -394,7 +398,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 evalin('base', 'clear demoTestBeside');
 besideList = {'script_demo_TestMenu_beside', 'A panel demo', 'about 1 s'};
-evalc('fcn_Templates_demoMenu(besideList, Responses=''1|q'');');
+evalc('fcn_Timespace_demoMenu(besideList, Responses=''1|q'');');
 demoTestBeside = evalin('base', 'demoTestBeside');
 menuPixels = demoTestBeside{1};
 demoPixels = demoTestBeside{2};
@@ -448,7 +452,7 @@ figNum = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
 testDemoList = fcn_INTERNAL_testSetup(); % for automatic testing only
 
-menuResult = fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_fast', WaitForChoice=false, FigNum=[]);
+menuResult = fcn_Timespace_demoMenu(testDemoList, FigureTag='test_demoMenu_fast', WaitForChoice=false, FigNum=[]);
 assert(strcmp(get(menuResult.MenuFigure,'Tag'),'test_demoMenu_fast'));
 close(menuResult.MenuFigure);
 
@@ -459,7 +463,7 @@ testDemoList = fcn_INTERNAL_testSetup(); %#ok<NASGU> for automatic testing only 
 
 % FigNum=-1 skips the input checks; the menu still works
 evalin('base', 'clear demoTestRecord');
-evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''1|q'', FigNum=-1);');
+evalc('menuResult = fcn_Timespace_demoMenu(testDemoList, Responses=''1|q'', FigNum=-1);');
 assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_alpha'}));
 
 %% Compare speeds of normal mode and fast mode
@@ -471,13 +475,13 @@ Niterations = 5;
 
 normalTimer = tic;
 for ith_test = 1:Niterations
-    fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_speed', Responses='q', FigNum=[]);
+    fcn_Timespace_demoMenu(testDemoList, FigureTag='test_demoMenu_speed', Responses='q', FigNum=[]);
 end
 slow_method = toc(normalTimer);
 
 fastTimer = tic;
 for ith_test = 1:Niterations
-    fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_speed', Responses='q', FigNum=-1);
+    fcn_Timespace_demoMenu(testDemoList, FigureTag='test_demoMenu_speed', Responses='q', FigNum=-1);
 end
 fast_method = toc(fastTimer);
 
@@ -518,13 +522,13 @@ fprintf(1,'Average time per call (ms): normal %.3f, fast mode %.3f\n',Y(1),Y(2))
 if 1==0
 
     %% Fails because the list has two columns, not three
-    fcn_Templates_demoMenu({'script_demo_Templates_measurePath', 'Measure a path'});
+    fcn_Timespace_demoMenu({'script_demo_Timespace_movingWall', 'Measure a path'});
 
     %% Fails because 9 is not a demo of this menu
-    fcn_Templates_demoMenu(testDemoList, Responses='9');
+    fcn_Timespace_demoMenu(testDemoList, Responses='9');
 
     %% Fails because the option name is misspelled
-    fcn_Templates_demoMenu(testDemoList, Answers='1');
+    fcn_Timespace_demoMenu(testDemoList, Answers='1');
 
 end
 
@@ -569,7 +573,7 @@ function [testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_te
 % at the menu while it runs (its mark, the status, the Close button, the
 % blink timers); one records the menu session's speed, then sets 3x. They
 % print nothing.
-testFolder = fullfile(tempdir, 'test_fcn_Templates_demoMenu');
+testFolder = fullfile(tempdir, 'test_fcn_Timespace_demoMenu');
 testDemoFiles = {'script_demo_TestMenu_alpha', 'script_demo_TestMenu_beta'};
 testDemoList = {
     'script_demo_TestMenu_alpha', 'The first test demo',  'about 1 s';
@@ -600,14 +604,14 @@ fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_quitter', sprintf(['cle
     'clear quitterFigure closeButton closeCallback\n']));
 fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_closer', sprintf(['clear demoMenuChoice\n' ...
     'closerFigure = figure(''Visible'',''off'',''Tag'',''script_demo_TestMenu_closer'');\n' ...
-    'menuWindow = findall(groot,''Tag'',''fcn_Templates_demoMenu'');\n' ...
+    'menuWindow = findall(groot,''Tag'',''fcn_Timespace_demoMenu'');\n' ...
     'closeRequest = get(menuWindow,''CloseRequestFcn''); closeRequest(menuWindow, []);\n' ...
     'demoTestCloser = {ishghandle(closerFigure), ishghandle(menuWindow)};\n' ...
     'clear closerFigure menuWindow closeRequest\n']));
 fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_beside', sprintf(['clear demoMenuChoice\n' ...
     'besidePanel = struct(''Lines'', {{''One panel''}}, ''Nsteps'', 1, ''Seconds'', 0.1, ''DrawFcn'', @(axesHandle, stepIndex) {});\n' ...
-    'besideFigure = fcn_Templates_demoPanels(besidePanel, FigureTag=''script_demo_TestMenu_beside'', AutoPlay=false, WaitAtEnd=false);\n' ...
-    'demoTestBeside = {getpixelposition(findall(groot,''Tag'',''fcn_Templates_demoMenu'')), getpixelposition(besideFigure), get(groot,''MonitorPositions'')};\n' ...
+    'besideFigure = fcn_Timespace_demoPanels(besidePanel, FigureTag=''script_demo_TestMenu_beside'', AutoPlay=false, WaitAtEnd=false);\n' ...
+    'demoTestBeside = {getpixelposition(findall(groot,''Tag'',''fcn_Timespace_demoMenu'')), getpixelposition(besideFigure), get(groot,''MonitorPositions'')};\n' ...
     'clear besidePanel besideFigure\n']));
 fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_speed', sprintf(['clear demoMenuChoice\n' ...
     'if ~exist(''demoTestSpeeds'',''var''), demoTestSpeeds = []; end\n' ...

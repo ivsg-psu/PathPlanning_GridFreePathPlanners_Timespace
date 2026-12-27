@@ -1,5 +1,5 @@
-% script_test_fcn_Templates_demoIcon.m
-% tests fcn_Templates_demoIcon.m
+% script_test_fcn_Timespace_demoIcon.m
+% tests fcn_Timespace_demoIcon.m
 %
 % IVSG template: test script v1.2 (2026-12-12)
 
@@ -7,6 +7,10 @@
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - first write of the code (Templates W034)
+
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from Templates (template v1.10) into Timespace, renamed. No other
+%   % change
 
 % TO-DO:
 %
@@ -50,7 +54,7 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 %   'play'     - which icon
 %   SizePixels - its width and height in pixels
 %   FigNum     - a figure to show it in, large
-iconImage = fcn_Templates_demoIcon('play', SizePixels=28, FigNum=figNum);
+iconImage = fcn_Timespace_demoIcon('play', SizePixels=28, FigNum=figNum);
 
 % For automatic testing only: check the results
 assert(isequal(size(iconImage), [28 28 3]));
@@ -87,7 +91,7 @@ iconNames = {'play','pause','stepBack','stepForward','panelBack','panelForward',
 backgroundColor = [0.9 0.9 0.9];
 iconColor = [0.1 0.3 0.6];
 for ith_icon = 1:numel(iconNames)
-    iconImage = fcn_Templates_demoIcon(iconNames{ith_icon}, SizePixels=24, Color=iconColor, BackgroundColor=backgroundColor);
+    iconImage = fcn_Timespace_demoIcon(iconNames{ith_icon}, SizePixels=24, Color=iconColor, BackgroundColor=backgroundColor);
     assert(isequal(size(iconImage), [24 24 3]));
     % The corner pixel is background; some pixel is fully the icon's colour
     assert(isequal(squeeze(iconImage(1,1,:))', backgroundColor), '%s: corner is not background', iconNames{ith_icon});
@@ -95,7 +99,7 @@ for ith_icon = 1:numel(iconNames)
     assert(any(all(abs(pixelList - iconColor) < 1E-9, 2)), '%s: no pixel is fully the icon colour', iconNames{ith_icon});
 end
 % 'blank' is the background only
-iconImage = fcn_Templates_demoIcon('blank', SizePixels=10, BackgroundColor=backgroundColor);
+iconImage = fcn_Timespace_demoIcon('blank', SizePixels=10, BackgroundColor=backgroundColor);
 assert(all(abs(reshape(iconImage,[],3) - backgroundColor) < 1E-12, 'all'));
 
 %% TEST case: Step icons are plainly smaller than panel icons
@@ -104,11 +108,11 @@ titleString = sprintf('TEST case: Step icons are plainly smaller than panel icon
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 % Covered area = how far the pixels are from the background, summed
-coveredArea = @(name) sum(sum(1 - mean(fcn_Templates_demoIcon(name, SizePixels=40, Color=[0 0 0], BackgroundColor=[1 1 1]), 3)));
+coveredArea = @(name) sum(sum(1 - mean(fcn_Timespace_demoIcon(name, SizePixels=40, Color=[0 0 0], BackgroundColor=[1 1 1]), 3)));
 assert(coveredArea('panelForward') >= 2*coveredArea('stepForward'));
 assert(coveredArea('panelBack') >= 2*coveredArea('stepBack'));
 % The pause bars are thin: each covers less than a sixth of the width
-pauseImage = mean(fcn_Templates_demoIcon('pause', SizePixels=60, Color=[0 0 0], BackgroundColor=[1 1 1]), 3);
+pauseImage = mean(fcn_Timespace_demoIcon('pause', SizePixels=60, Color=[0 0 0], BackgroundColor=[1 1 1]), 3);
 middleRow = pauseImage(30,:) < 0.5;
 barRuns = diff([0 middleRow 0]);
 barWidths = find(barRuns==-1) - find(barRuns==1);
@@ -120,15 +124,15 @@ titleString = sprintf('TEST case: Wrong inputs are errors');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 badCases = {
-    {'rewind'},                      'Templates:demoIcon:badName';
-    {3},                             'Templates:demoIcon:badName';
-    {'play', 'SizePixels', 2},       'Templates:demoIcon:badOption';
-    {'play', 'Color', [2 0 0]},      'Templates:demoIcon:badOption';
-    {'play', 'BackgroundColor', 1},  'Templates:demoIcon:badOption'};
+    {'rewind'},                      'Timespace:demoIcon:badName';
+    {3},                             'Timespace:demoIcon:badName';
+    {'play', 'SizePixels', 2},       'Timespace:demoIcon:badOption';
+    {'play', 'Color', [2 0 0]},      'Timespace:demoIcon:badOption';
+    {'play', 'BackgroundColor', 1},  'Timespace:demoIcon:badOption'};
 for ith_case = 1:size(badCases,1)
     flag_errored = false;
     try
-        fcn_Templates_demoIcon(badCases{ith_case,1}{:});
+        fcn_Timespace_demoIcon(badCases{ith_case,1}{:});
     catch ME
         flag_errored = true;
         assert(strcmp(ME.identifier, badCases{ith_case,2}));
@@ -159,7 +163,7 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 figNum = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
 
-iconImage = fcn_Templates_demoIcon('close', SizePixels=22, FigNum=[]);
+iconImage = fcn_Timespace_demoIcon('close', SizePixels=22, FigNum=[]);
 assert(isequal(size(iconImage), [22 22 3]));
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
@@ -168,7 +172,7 @@ assert(~any(figHandles==figNum));
 figNum = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, figNum=-1\n',figNum);
 
-iconImage = fcn_Templates_demoIcon('close', SizePixels=22, FigNum=-1);
+iconImage = fcn_Timespace_demoIcon('close', SizePixels=22, FigNum=-1);
 assert(isequal(size(iconImage), [22 22 3]));
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
@@ -181,13 +185,13 @@ Niterations = 20;
 
 normalTimer = tic;
 for ith_test = 1:Niterations
-    fcn_Templates_demoIcon('startOver', SizePixels=24, FigNum=[]);
+    fcn_Timespace_demoIcon('startOver', SizePixels=24, FigNum=[]);
 end
 slow_method = toc(normalTimer);
 
 fastTimer = tic;
 for ith_test = 1:Niterations
-    fcn_Templates_demoIcon('startOver', SizePixels=24, FigNum=-1);
+    fcn_Timespace_demoIcon('startOver', SizePixels=24, FigNum=-1);
 end
 fast_method = toc(fastTimer);
 
@@ -228,10 +232,10 @@ fprintf(1,'Average time per call (ms): normal %.3f, fast mode %.3f\n',Y(1),Y(2))
 if 1==0
 
     %% Fails because there is no icon of that name
-    fcn_Templates_demoIcon('rewind');
+    fcn_Timespace_demoIcon('rewind');
 
     %% Fails because an icon needs at least 4 pixels
-    fcn_Templates_demoIcon('play', SizePixels=2);
+    fcn_Timespace_demoIcon('play', SizePixels=2);
 
 end
 

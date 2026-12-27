@@ -21,3 +21,15 @@ Affects: CLAUDE.md, .claude/, Documents/Claude/.
 "Yes, GO on set up the Timespace repo now, with code TMSPC and icon ⏳". The timespace functions staged in BoundedAStar get this repo of their own.  ← Kit Q343 A
 Why: they serve several planners, not BoundedAStar alone (REQ_BoundedAStar_W031).
 Affects: W001, W002.
+
+## D003 · 2026-12-26 22:15 ET · Sean Brennan
+Answers to Q001 to Q007 and Q009, all (A), with one addition: Q006 "(A) and (B) but investigate if additional dependencies are really needed."
+- Q001: no file here is off limits to Claude.
+- Q002: the three goals stand.
+- Q003: any units, as long as all inputs agree; the plots name none.
+- Q004: Templates' examples come out.
+- Q005: optional inputs by position and by name.
+- Q006: the README text and images move, and the four studies too.
+- Q007: no MapGen.
+- Q009: the shorter names stay.
+Affects: W002, W005.

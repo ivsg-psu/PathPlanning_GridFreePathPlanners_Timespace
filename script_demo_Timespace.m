@@ -1,9 +1,9 @@
 %% Introduction to and Purpose of the Code
 % This is the explanation of the code that can be found by running
-%       script_demo_Templates.m
-% This is a script to demonstrate the functions within the Templates code
+%       script_demo_Timespace.m
+% This is a script to demonstrate the functions within the Timespace code
 % library. This code repo is typically located at:
-%   https://github.com/ivsg-psu/Errata_MATLAB_Templates
+%   https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Timespace
 %
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
@@ -11,76 +11,32 @@
 % IVSG template: main demo v1.9 (2026-12-23)
 % IVSG template release: v1.10 (2026-12-24)
 %
-% The purpose of the code is to show, in one small working repo, how every
-% IVSG MATLAB repo is laid out: this demo script (the only file a user runs
-% first), function/test-script pairs in the Functions folder, demo scripts
-% in the DemoScripts folder, run from this script's menu, and the standard
-% install of dependencies into the Utilities folder (this repo lists none,
-% so it installs nothing; a repo with libraries: Documents/
-% Documentation_Templates_Dependencies.md).
-%
-% To start a new repo from this template, see README.md, "Starting a new
-% repo". In short: copy the repo, replace "Templates" with the new repo's
-% short name everywhere (file names and text), then edit only the sections
-% marked EDIT HERE.
+% The purpose of the code is to make moving obstacles into solid shapes in
+% x, y and time ("timespace"), so that a planner can find a path past them.
+% This script puts the repo's folders on the path, then opens a menu of
+% demos. The repo needs no libraries, so it installs nothing.
 
 % REVISION HISTORY:
 %
 % Releases before the one in progress are one line each; their full notes
 % are in README.md, "Release notes". The release in progress is written in
 % full below. At release time, CUT its entry (not copy) into README.md,
-% "Release notes", and leave one line here in its place. (A repo with a
-% long README may keep the full notes in Documents/
-% Documentation_<Repo>_ReleaseNotes.md; README.md, "Making a release".)
+% "Release notes", and leave one line here in its place.
 %
-% 2026_11_29 by Sean Brennan, sbrennan@psu.edu
-% - Template v1.0 to v1.2 (bootstrap v1.2), from the Laps example: see
-%   % README.md, "Release notes", release Templates_2026_12_12
-%
-% 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.3 (bootstrap v1.3, main demo v1.3): see README.md,
-%   % "Release notes", release Templates_2026_12_12
-%
-% 2026_12_12 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.4 (bootstrap v1.4, main demo v1.5, new kind: demo script
-%   % v1.0), the first GitHub release: see README.md, "Release notes",
-%   % release Templates_2026_12_12
-%
-% 2026_12_14 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.5 (bootstrap v1.5, main demo v1.6, function v1.1): install
-%   % fixes for a fresh clone; see README.md, "Release notes", release
-%   % Templates_2026_12_14
-%
-% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.6 (bootstrap v1.6, main demo v1.7, demo script v2.0,
-%   % function v1.2): demos as panels with a figure menu, no DebugTools
-%   % when dependencies.json is empty; see README.md, "Release notes",
-%   % release Templates_2026_12_16; demo 7, a continuous animation with
-%   % marks to jump to (W041)
-%
-% 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.7 (bootstrap v1.7, main demo v1.8, demo script v2.1): a
-%   % warning for cloud-synced folders, a menu that can always be stopped,
-%   % smoother animations; see README.md, "Release notes", release
-%   % Templates_2026_12_22
-%
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.8 (bootstrap v1.8, main demo v1.9): when a repo lists
-%   % DebugTools; see README.md, "Release notes", release
-%   % Templates_2026_12_23
-%
-% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.9: color bars in demos (fcn_Templates_demoPanels); see
-%   % README.md, "Release notes", release Templates_2026_12_24
-% - Template v1.10: test cases 20017 and 20018 of fcn_Templates_demoPanels
-%   % no longer fail by chance, room for a plot's own title in short
-%   % figures; see README.md, "Release notes", release
-%   % Templates_2026_12_24b
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - First version: seven functions and their tests from BoundedAStar,
+%   % renamed, with nine faults fixed (Documents/Claude/work_queue.md lists
+%   % them until the release)
+%   % * fcn_Timespace_makePolyhedraFromPolygons, makeFacetsFromVerts,
+%   %   % makeSurfelsFromFacets, interpolatePolytopesInTime,
+%   %   % interpolateRouteInTime, interpolateRouteSpatially, animatePathPlan
+% - One demo, movingWall, and four studies from BoundedAStar
 
 % TO-DO:
 %
-% 2026_11_29 by Sean Brennan, sbrennan@psu.edu
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu
 % - (fill in items here)
+
 
 
 %% Make sure we are running out of root directory
@@ -95,21 +51,21 @@ cd(filepath);
 % Everything a repo changes is in this section. The bootstrap block at the
 % end of this file reads these settings; it must not be edited.
 
-% Short name of this repo, as used in function names (fcn_Templates_...)
-% and in its environment flags (MATLABFLAG_TEMPLATES_...). The bootstrap
+% Short name of this repo, as used in function names (fcn_Timespace_...)
+% and in its environment flags (MATLABFLAG_TIMESPACE_...). The bootstrap
 % sets the two flags every function reads,
-% MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS and
-% MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG, from this name. (They are spelled
+% MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS and
+% MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG, from this name. (They are spelled
 % out here because fcn_DebugTools_testRepoForRelease looks for them as
-% text; replace TEMPLATES in both with the new repo's name, upper case.)
-repoSettings.RepoShortName = 'Templates';
+% text.)
+repoSettings.RepoShortName = 'Timespace';
 
 % The MATLAB release this code is tested on. Users on another release are
 % warned at install.
 repoSettings.ExpectedRelease = '2025b';
 
 % Folders of this repo to add to the MATLAB path
-repoSettings.ProjectFolders = {'Functions','Data','DemoScripts'};
+repoSettings.ProjectFolders = {'Functions','Data','DemoScripts','Studies'};
 
 % Class repos only: set to true to create the Submissions and StudentWork
 % folders. Folders go on the path only if listed in ProjectFolders above
@@ -139,12 +95,11 @@ repoSettings.FlagClassRepo = false;
 
 
 %% START OF STANDARD INSTALLER CODE %%%%%%%%%
-% Only the two flag names below carry the repo's short name; replace
-% "Templates" in both when starting a new repo.
+% Only the two flag names below carry the repo's short name.
 
 %%% Clear paths and folders, if needed
 if 1==1
-	clear flag_Templates_Folders_Initialized
+	clear flag_Timespace_Folders_Initialized
 end
 
 if 1==0
@@ -158,9 +113,9 @@ end
 
 
 % Do we need to set up the work space?
-if ~exist('flag_Templates_Folders_Initialized','var') || 0==flag_Templates_Folders_Initialized
+if ~exist('flag_Timespace_Folders_Initialized','var') || 0==flag_Timespace_Folders_Initialized
 	fcn_INTERNAL_setupWorkspace(repoSettings);
-	flag_Templates_Folders_Initialized = 1;
+	flag_Timespace_Folders_Initialized = 1;
 else
 	fprintf(1,'Skipping installs as it appears this was completed previously in this session.\n');
 end
@@ -195,11 +150,11 @@ end
 % See: http://patorjk.com/software/taag/#p=display&f=Big&t=Start%20of%20Demo%20Code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-disp('Welcome to the demo code for the Templates library!')
+disp('Welcome to the demo code for the Timespace library!')
 
 %% The demo menu
 % A menu, in its own figure, of the demos in the DemoScripts folder
-% (fcn_Templates_demoMenu, in Functions): click a demo, or type its
+% (fcn_Timespace_demoMenu, in Functions): click a demo, or type its
 % number. Each says about how long it takes. Each demo is one script that
 % plays its work as panels in one figure, named with the demo's number
 % (rules: Documents/Documentation_Templates_DemoScripts.md). The menu runs
@@ -208,7 +163,7 @@ disp('Welcome to the demo code for the Templates library!')
 % Enter runs the next demo not yet shown; "Play all" runs every demo not
 % yet shown; "Start over" clears the "shown" marks; "Close" (or q) closes
 % the menu. The menu remembers which demos were shown in
-% Data/answersSoFar_Templates_demo.mat (git-ignored). It needs a person,
+% Data/answersSoFar_Timespace_demo.mat (git-ignored). It needs a person,
 % so it is skipped when MATLAB was started with -batch, unless a test
 % gives it answers in advance (see below).
 
@@ -218,31 +173,25 @@ flagShowDemoMenu = true;
 % EDIT HERE: the demos, one row each: the script's name (in DemoScripts),
 % its title, and about how long it takes. This is the only list of demos.
 demoList = {
-	'script_demo_Templates_measurePath', 'Measure a path, then close it into a loop', 'about 15 s';
-	'script_demo_Templates_fastMode',    'Fast mode gives the same answer, in less time', 'about 10 s';
-	'script_demo_Templates_findHalfway', 'Find the point halfway along a path',       'about 15 s';
-	'script_demo_Templates_resamplePath', 'Resample a path to evenly spaced points',  'about 10 s';
-	'script_demo_Templates_smoothSignal', 'Smooth a noisy signal with a moving average', 'about 15 s';
-	'script_demo_Templates_closestPoint', 'Find the point on a path closest to a given point', 'about 15 s';
-	'script_demo_Templates_slidingWindow', 'Slide along a changing sine wave, and jump to its changes', 'about 20 s';
+	'script_demo_Timespace_movingWall', 'A moving wall is a solid shape in x, y and time', 'about 30 s';
 	};
 
 if flagShowDemoMenu
 	% Under matlab -batch no one can click, so the menu is skipped, unless
-	% a test has given the answers in MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES
-	% (for example '3|q': run demo 3, then close; '' between two bars is
+	% a test has given the answers in MATLABFLAG_TIMESPACE_DEMO_MENU_RESPONSES
+	% (for example '1|q': run demo 1, then close; '' between two bars is
 	% Enter). Answers given that way never read or write the memory file,
 	% so a test leaves a person's marks as they were.
-	menuResponses = getenv('MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES');
+	menuResponses = getenv('MATLABFLAG_TIMESPACE_DEMO_MENU_RESPONSES');
 	if batchStartupOptionUsed && isempty(menuResponses)
 		fprintf(1,'The demo menu is skipped: MATLAB was started with -batch, so no one can answer it.\n');
 	else
 		if isempty(menuResponses)
-			menuMemoryFile = fullfile(filepath, 'Data', 'answersSoFar_Templates_demo.mat');
+			menuMemoryFile = fullfile(filepath, 'Data', 'answersSoFar_Timespace_demo.mat');
 		else
 			menuMemoryFile = '';
 		end
-		fcn_Templates_demoMenu(demoList, MenuTitle=sprintf('%s demos', repoSettings.RepoShortName), ...
+		fcn_Timespace_demoMenu(demoList, MenuTitle=sprintf('%s demos', repoSettings.RepoShortName), ...
 			MemoryFile=menuMemoryFile, Responses=menuResponses);
 	end
 end

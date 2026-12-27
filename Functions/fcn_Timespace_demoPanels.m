@@ -1,5 +1,5 @@
-function demoFigure = fcn_Templates_demoPanels(panels, options)
-% fcn_Templates_demoPanels
+function demoFigure = fcn_Timespace_demoPanels(panels, options)
+% fcn_Timespace_demoPanels
 % Shows a demo as a list of panels in one figure, with buttons along the
 % bottom to go back and forward through them. A panel is one step of the
 % demo's story (the goal, the setup, step 1, ...); it may have several
@@ -40,7 +40,7 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %
 % FORMAT:
 %
-%       demoFigure = fcn_Templates_demoPanels(panels, ...
+%       demoFigure = fcn_Timespace_demoPanels(panels, ...
 %           (Goal=goal), (FigureTag=figureTag), (StartPanel=startPanel), ...
 %           (AutoPlay=autoPlay), (PlaySpeed=playSpeed), (WaitAtEnd=waitAtEnd), ...
 %           (FigNum=figNum))
@@ -149,7 +149,7 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %
 %      FigureTag: the Tag of the demo's figure. If a figure with this Tag
 %      is open, it is reused (cleared); otherwise a new one is made.
-%      Default is 'fcn_Templates_demoPanels'.
+%      Default is 'fcn_Timespace_demoPanels'.
 %
 %      StartPanel: the panel to open at. Default is 1. (A demo script
 %      passes on a variable demoStartPanel the reader has set, so that an
@@ -162,7 +162,7 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %      halves every pause, 1000 plays with almost no pause (for tests).
 %      Default is 1. The slower and faster buttons move it along the
 %      ladder 0.25, 0.33, 0.5, 0.67, 1, 1.5, 2, 3, 4. While a demo menu
-%      (fcn_Templates_demoMenu) is open, a demo left at the default starts
+%      (fcn_Timespace_demoMenu) is open, a demo left at the default starts
 %      at the speed last set in that menu session, and its speed changes
 %      carry to the next demo run from the menu.
 %
@@ -204,7 +204,7 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %
 % DEPENDENCIES:
 %
-%      fcn_Templates_demoIcon (this repo; nothing outside base MATLAB)
+%      fcn_Timespace_demoIcon (this repo; nothing outside base MATLAB)
 %
 % EXAMPLES:
 %
@@ -215,11 +215,11 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %       panels.Nsteps = 10;
 %       panels.Seconds = 0.5;
 %       panels.DrawFcn = @(ax, k) drawSquare(ax, k);
-%       fcn_Templates_demoPanels(panels, Goal='Demo: a square');
+%       fcn_Timespace_demoPanels(panels, Goal='Demo: a square');
 %
 %       See the script:
-%       script_test_fcn_Templates_demoPanels for a full test suite, and
-%       the demos in DemoScripts (script_demo_Templates_measurePath, for
+%       script_test_fcn_Timespace_demoPanels for a full test suite, and
+%       the demos in DemoScripts (script_demo_Timespace_movingWall, for
 %       example).
 %
 % This function was written on 2026_12_14 by S. Brennan
@@ -349,6 +349,10 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % so a step's own title no longer reaches into the narration (Dijkstra's
 %   % request W008; Templates W055, Sean's Q083 A)
 
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Copied from Templates (template v1.10) into Timespace, renamed. No other
+%   % change
+
 % TO-DO:
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu
@@ -360,11 +364,11 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 % option defaults: it has no class, size, or validator checks, so it
 % adds little time to each call. The real input checks are in the
 % gated section below, which can be skipped with FigNum=-1 or with
-% the MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS environment variable.
+% the MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS environment variable.
 arguments
     panels
     options.Goal = ''                             % First title line: the demo's goal
-    options.FigureTag = 'fcn_Templates_demoPanels' % Tag of the demo's figure
+    options.FigureTag = 'fcn_Timespace_demoPanels' % Tag of the demo's figure
     options.StartPanel = 1                        % Panel to open at
     options.AutoPlay = true                       % Start playing
     options.PlaySpeed = 1                         % How much faster than Seconds to play
@@ -385,11 +389,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS");
-    MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG = getenv("MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS);
+    MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS");
+    MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG = getenv("MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_TIMESPACE_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_TIMESPACE_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -422,48 +426,48 @@ if 0==flag_max_speed
 
         % Check the panels: a non-empty structure array with the four fields
         if ~isstruct(panels) || isempty(panels) || ~all(isfield(panels,{'Lines','Nsteps','Seconds','DrawFcn'}))
-            error('Templates:demoPanels:badPanels','panels must be a structure array with the fields Lines, Nsteps, Seconds and DrawFcn.');
+            error('Timespace:demoPanels:badPanels','panels must be a structure array with the fields Lines, Nsteps, Seconds and DrawFcn.');
         end
         for ith_panel = 1:numel(panels)
             thisPanel = panels(ith_panel);
             if ~iscell(thisPanel.Lines)
-                error('Templates:demoPanels:badPanels','panels(%.0f).Lines must be a cell array of lines of text.', ith_panel);
+                error('Timespace:demoPanels:badPanels','panels(%.0f).Lines must be a cell array of lines of text.', ith_panel);
             end
             if ~isnumeric(thisPanel.Nsteps) || ~isscalar(thisPanel.Nsteps) || thisPanel.Nsteps<1 || thisPanel.Nsteps~=round(thisPanel.Nsteps)
-                error('Templates:demoPanels:badPanels','panels(%.0f).Nsteps must be a whole number, 1 or more.', ith_panel);
+                error('Timespace:demoPanels:badPanels','panels(%.0f).Nsteps must be a whole number, 1 or more.', ith_panel);
             end
             if ~isnumeric(thisPanel.Seconds) || any(thisPanel.Seconds<0) || ~(isscalar(thisPanel.Seconds) || numel(thisPanel.Seconds)==thisPanel.Nsteps)
-                error('Templates:demoPanels:badPanels','panels(%.0f).Seconds must be one number, 0 or more, or one per step.', ith_panel);
+                error('Timespace:demoPanels:badPanels','panels(%.0f).Seconds must be one number, 0 or more, or one per step.', ith_panel);
             end
             if ~isa(thisPanel.DrawFcn,'function_handle')
-                error('Templates:demoPanels:badPanels','panels(%.0f).DrawFcn must be a function handle.', ith_panel);
+                error('Timespace:demoPanels:badPanels','panels(%.0f).DrawFcn must be a function handle.', ith_panel);
             end
             if isfield(thisPanel,'Marks') && ~isempty(thisPanel.Marks)
                 if ~isnumeric(thisPanel.Marks) || any(thisPanel.Marks<1) || any(thisPanel.Marks>thisPanel.Nsteps) || any(thisPanel.Marks~=round(thisPanel.Marks))
-                    error('Templates:demoPanels:badPanels','panels(%.0f).Marks must be step numbers from 1 to %.0f (its Nsteps).', ith_panel, thisPanel.Nsteps);
+                    error('Timespace:demoPanels:badPanels','panels(%.0f).Marks must be step numbers from 1 to %.0f (its Nsteps).', ith_panel, thisPanel.Nsteps);
                 end
             end
             if isfield(thisPanel,'FrameFcn') && ~isempty(thisPanel.FrameFcn) && ~isa(thisPanel.FrameFcn,'function_handle')
-                error('Templates:demoPanels:badPanels','panels(%.0f).FrameFcn must be a function handle, or empty.', ith_panel);
+                error('Timespace:demoPanels:badPanels','panels(%.0f).FrameFcn must be a function handle, or empty.', ith_panel);
             end
             if isfield(thisPanel,'AnimationControls') && ~isempty(thisPanel.AnimationControls) && ...
                     ~(isscalar(thisPanel.AnimationControls) && (islogical(thisPanel.AnimationControls) || isnumeric(thisPanel.AnimationControls)))
-                error('Templates:demoPanels:badPanels','panels(%.0f).AnimationControls must be true or false, or empty.', ith_panel);
+                error('Timespace:demoPanels:badPanels','panels(%.0f).AnimationControls must be true or false, or empty.', ith_panel);
             end
         end
 
         % Check the options
         if ~(ischar(options.Goal) || isstring(options.Goal) || iscell(options.Goal))
-            error('Templates:demoPanels:badOption','The Goal option must be text.');
+            error('Timespace:demoPanels:badOption','The Goal option must be text.');
         end
         if ~isnumeric(options.StartPanel) || ~isscalar(options.StartPanel) || options.StartPanel<1 || options.StartPanel>numel(panels) || options.StartPanel~=round(options.StartPanel)
-            error('Templates:demoPanels:badOption','The StartPanel option must be a whole number from 1 to %.0f (the number of panels).', numel(panels));
+            error('Timespace:demoPanels:badOption','The StartPanel option must be a whole number from 1 to %.0f (the number of panels).', numel(panels));
         end
         if ~isnumeric(options.PlaySpeed) || ~isscalar(options.PlaySpeed) || options.PlaySpeed<=0
-            error('Templates:demoPanels:badOption','The PlaySpeed option must be one number above 0.');
+            error('Timespace:demoPanels:badOption','The PlaySpeed option must be one number above 0.');
         end
         if ~isscalar(options.AutoPlay) || ~isscalar(options.WaitAtEnd)
-            error('Templates:demoPanels:badOption','The AutoPlay and WaitAtEnd options must each be true or false.');
+            error('Timespace:demoPanels:badOption','The AutoPlay and WaitAtEnd options must each be true or false.');
         end
     end
 end
@@ -498,7 +502,7 @@ else
             figure(demoFigure); % bring it to the front
         end
     end
-    % Run from a demo menu (fcn_Templates_demoMenu leaves its figure on
+    % Run from a demo menu (fcn_Timespace_demoMenu leaves its figure on
     % groot): open beside the menu, never over it, so the menu's Close
     % stays in reach (PlotRoad bug B005)
     if isappdata(groot, 'demoMenuFigure') && ishghandle(getappdata(groot, 'demoMenuFigure'))
@@ -532,7 +536,7 @@ state.ProgressAxes = progressAxes;
 state.Panel = options.StartPanel;
 state.Step = 1;
 state.IsPlaying = logical(options.AutoPlay);
-% The playing speed: while a demo menu is open (fcn_Templates_demoMenu),
+% The playing speed: while a demo menu is open (fcn_Timespace_demoMenu),
 % the menu session's speed, so a speed set in one demo carries to the
 % next one run from the menu (Sean, Q056 A); a PlaySpeed given here other
 % than the default 1 still wins
@@ -688,7 +692,7 @@ function progressAxes = fcn_INTERNAL_makeControls(demoFigure)
 % Makes the control strip (layout L3, D027): a dark line, then a shaded
 % strip holding the status line, the progress bar, the buttons and the
 % speed; fcn_INTERNAL_layout places them. The buttons show icons drawn by
-% fcn_Templates_demoIcon (standard media symbols, the same on every
+% fcn_Timespace_demoIcon (standard media symbols, the same on every
 % computer), so readers of any language know them; hovering over a button
 % shows its words (Sean, T003). Each icon button's UserData names its
 % icon, so a test can read which icon it shows.
@@ -724,7 +728,7 @@ buttonSpecs = {
     'demoPanels_close',         'close',        22, 'Close: end the demo (q or Escape)', 'close'};
 for ith_button = 1:size(buttonSpecs,1)
     thisAction = buttonSpecs{ith_button,5};
-    iconImage = fcn_Templates_demoIcon(buttonSpecs{ith_button,2}, SizePixels=buttonSpecs{ith_button,3}, BackgroundColor=buttonColor);
+    iconImage = fcn_Timespace_demoIcon(buttonSpecs{ith_button,2}, SizePixels=buttonSpecs{ith_button,3}, BackgroundColor=buttonColor);
     if strcmp(thisAction, 'play')
         % Play / Pause is the main button: it sits in a frame with a thick
         % dark-blue border (a pushbutton has no border width of its own)
@@ -751,8 +755,8 @@ uicontrol(strip, 'Style', 'text', 'Units', 'pixels', 'Position', [20 12 46 18], 
     'HorizontalAlignment', 'center', 'BackgroundColor', stripColor);
 
 % Both Play / Pause icons, kept so they are not drawn again at each step
-playIcons.play = fcn_Templates_demoIcon('play', SizePixels=28, BackgroundColor=buttonColor);
-playIcons.pause = fcn_Templates_demoIcon('pause', SizePixels=28, BackgroundColor=buttonColor);
+playIcons.play = fcn_Timespace_demoIcon('play', SizePixels=28, BackgroundColor=buttonColor);
+playIcons.pause = fcn_Timespace_demoIcon('pause', SizePixels=28, BackgroundColor=buttonColor);
 setappdata(demoFigure, 'demoPanelsPlayIcons', playIcons);
 % A second Play / Pause button under the first, showing the other icon,
 % hidden. Play and Pause are swapped by showing one button and hiding the
@@ -792,7 +796,7 @@ zoomSpecs = {
 for ith_button = 1:size(zoomSpecs,1)
     thisAction = zoomSpecs{ith_button,4};
     uicontrol(demoFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [20 20 22 22], 'String', '', ...
-        'CData', fcn_Templates_demoIcon(zoomSpecs{ith_button,2}, SizePixels=12, BackgroundColor=buttonColor), ...
+        'CData', fcn_Timespace_demoIcon(zoomSpecs{ith_button,2}, SizePixels=12, BackgroundColor=buttonColor), ...
         'UserData', zoomSpecs{ith_button,2}, 'BackgroundColor', buttonColor, 'Tag', zoomSpecs{ith_button,1}, ...
         'TooltipString', zoomSpecs{ith_button,3}, 'Visible', 'off', ...
         'Callback', @(buttonHandle, ~) fcn_INTERNAL_act(ancestor(buttonHandle,'figure'), thisAction));
