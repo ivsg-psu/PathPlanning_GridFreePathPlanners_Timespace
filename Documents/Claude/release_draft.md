@@ -18,9 +18,13 @@ Not a request yet. It waits for one thing: the four studies on VGraph's released
 ## At release time
 
 1. In `script_demo_Timespace.m`, cut the full entry 2026_12_26 from the revision history into README.md, "Release notes", and leave one line. In the README, replace "No release yet."
-2. Merge (Sean), then publish the release with the notes below (Sean).
-3. Check with `gh release list --limit 3` that it is marked Latest.
-4. Tell BoundedAStar's mailbox the release name (their W031, REQ_Timespace_W003).
+2. **Last commit before the merge request** (Sean's rule, 2026-12-26 11:27 PM, passed on by the Kit: open cards that wait only for the merge close before it, so the release shows clean to-do items):
+   - every item that waits only for the merge or release is closed, worded "closed by the release <name>" (W004 and its card);
+   - the handoff reads as it should after the release, with one line for the next session: check once that the release exists; if not, it did not happen.
+3. The release request also lists everything still open: cards, bugs, tests, questions, to-do marks in the code, requests in this repo's mailbox.
+4. Merge (Sean), then publish the release with the notes below (Sean).
+5. One look with `gh release list --limit 3` that it is marked Latest, reported in the chat only, with no commit.
+6. Tell BoundedAStar's mailbox the release name (their W031, REQ_Timespace_W003); this is outside the repo, so it needs no commit.
 
 ## The release notes
 
