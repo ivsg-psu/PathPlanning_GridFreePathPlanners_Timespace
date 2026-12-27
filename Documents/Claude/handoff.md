@@ -4,7 +4,7 @@ Where the code came from: BoundedAStar, branch claude/2026-12-26-after-release, 
 Branch: claude/2026-12-26-kit-add (setup and move-in). Pushed; no merge asked for. Commits: see git log.
 Files touched (uncommitted): none
 Running now: nothing
-Next step: when Sean has seen the demo (T001) and answered Q010, prepare the first release (W004; skill merge-and-release).
+Next step: when VGraph's release with the 3D functions is out, switch the four studies to it (W006); then, with T001 passed and Q010 answered, prepare the first release (W004; skill merge-and-release). The Kit's session asks Sean T001 and Q010.
 Open questions: Q010 in work_queue.md (four leftover Templates files)
 Waiting on the user: T001, Q010
 Gotchas found this session: three studies use several GB of memory each; run them one at a time. They call BoundedAStar's copy of the 3D visibility graph until VGraph has a release with it (W006). VGraph's new name and inputs are in work_queue.md, Item notes, W006. REQ_Timespace_W003 (the nine faults) is in BoundedAStar's mailbox.

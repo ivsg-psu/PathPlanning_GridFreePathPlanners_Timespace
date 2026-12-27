@@ -16,7 +16,7 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 - **the 3D visibility graph**: `fcn_Visibility_3dGraphGlobal`, which says which points in x, y and time can be reached from which. It is in BoundedAStar and is moving to VGraph.
 
 ## Priorities
-*As of: 2026-12-26 22:34*
+*As of: 2026-12-26 22:38*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Timespace has its first release
@@ -30,11 +30,11 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 - **Sean's part:** Light: about 5 min now, then a merge and a release
 - **Duration:** Claude 10 min, Sean 15 min
 - **Can start:** now
-- **Waits on:** Sean's look at the demo, and Sean's OK for the release
-- **As of:** 2026-12-26 22:34
+- **Waits on:** Sean's look at the demo, Sean's OK, and a VGraph release that holds the 3D visibility graph
+- **As of:** 2026-12-26 22:38
 - **W-items:**
-  - T001 (Sean, light): the demo is clear and well paced.
-  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: T001 has passed and Q010 is answered.
+  - T001 (Sean, light): the demo is clear and well paced. The Kit's session asks Sean.
+  - W004 (Claude, waiting): the release is asked for, with its notes. Resumes when: T001 has passed, Q010 is answered and W006 is done.
 
 ### #2 The studies run with VGraph's release
 *The four studies run today with BoundedAStar's copy of the 3D visibility graph, which is moving to VGraph.*
@@ -72,7 +72,7 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
-- **W006** VGraph's session answered on 2026-12-26: the function will be `fcn_VGraph_3dGraphGlobal(verts, start, finish, allSurfels, speedLimit, timeSpacePolytopes, FigNum=figNum)`, without `dt`. Its inputs still wait for Sean's word there, so they may change. VGraph does not need Timespace, so there is no circle. Planned release: VGraph_v2026_12_26.
+- **W006** VGraph's session answered on 2026-12-26: the function will be `fcn_VGraph_3dGraphGlobal(verts, start, finish, allSurfels, speedLimit, timeSpacePolytopes, FigNum=figNum)`, without `dt`. Sean settled these inputs that evening (VGraph's Q036 A, passed on by the Kit). The change is not prepared before the release: it could not be tested, since VGraph's folder is not approved for this repo's sessions. VGraph does not need Timespace, so there is no circle. Planned release: VGraph_v2026_12_26.
 - **REQ_Timespace_W003** sent to BoundedAStar on 2026-12-26: the nine faults its copies still have.
 - **Which libraries the studies need** (Sean, D003: "investigate if additional dependencies are really needed"): only the 3D visibility graph. On all four maps, eight routes, MATLAB's `shortestpath` gave the same cost (to rounding) and the same route as AStar through BoundedAStar. PlannerTools' answer was never used, and MapGen gave one number in a title. Details: `Studies/README.md`.
 - **Q008** (what writes the GIF) was settled by a test and is not asked. MATLAB's `exportgraphics` with `Append` showed each picture for 0.08 s, whatever was wanted, and made pictures of another size. The outside function `gif` itself only calls MATLAB's `getframe` and `imwrite`; called directly, they gave the same number of pictures, size and time per picture as `gif`. So `gif` was not copied.
