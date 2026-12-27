@@ -7,7 +7,7 @@ Running now: nothing
 Next step: when Sean has seen the demo (T001) and answered Q010, prepare the first release (W004; skill merge-and-release).
 Open questions: Q010 in work_queue.md (four leftover Templates files)
 Waiting on the user: T001, Q010
-Gotchas found this session: three studies use several GB of memory each; run them one at a time. They call BoundedAStar's copy of the 3D visibility graph until VGraph has a release with it (W006). VGraph's session was asked for the new name; no answer yet.
+Gotchas found this session: three studies use several GB of memory each; run them one at a time. They call BoundedAStar's copy of the 3D visibility graph until VGraph has a release with it (W006). VGraph's new name and inputs are in work_queue.md, Item notes, W006. REQ_Timespace_W003 (the nine faults) is in BoundedAStar's mailbox.
 Not checked: the demo on a real screen (only hidden runs); the release check of the main demo (it downloads DebugTools).
 Commit message ready: none
 Context not carried over: Claude's scripts for the comparisons are in the work folder Project_Timespace\scratch.

@@ -43,7 +43,7 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 - **What:** the studies call the function by the name VGraph gives it, and their README says how to get it.
 - **Why:** when BoundedAStar drops its copy, the studies would stop at their first check.
 - **Next by:** Claude
-- **Next:** change one name in four studies, and run them again
+- **Next:** change the call in four studies to `fcn_VGraph_3dGraphGlobal` (see Item notes, W006), and run them again
 - **Sean's part:** Unattended: nothing
 - **Duration:** Claude 10 min
 - **Can start:** when VGraph has a release with the 3D functions
@@ -72,6 +72,8 @@ Next IDs: Q011 · S001 · W007 · D004 · T002 · B010 · L001 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+- **W006** VGraph's session answered on 2026-12-26: the function will be `fcn_VGraph_3dGraphGlobal(verts, start, finish, allSurfels, speedLimit, timeSpacePolytopes, FigNum=figNum)`, without `dt`. Its inputs still wait for Sean's word there, so they may change. VGraph does not need Timespace, so there is no circle. Planned release: VGraph_v2026_12_26.
+- **REQ_Timespace_W003** sent to BoundedAStar on 2026-12-26: the nine faults its copies still have.
 - **Which libraries the studies need** (Sean, D003: "investigate if additional dependencies are really needed"): only the 3D visibility graph. On all four maps, eight routes, MATLAB's `shortestpath` gave the same cost (to rounding) and the same route as AStar through BoundedAStar. PlannerTools' answer was never used, and MapGen gave one number in a title. Details: `Studies/README.md`.
 - **Q008** (what writes the GIF) was settled by a test and is not asked. MATLAB's `exportgraphics` with `Append` showed each picture for 0.08 s, whatever was wanted, and made pictures of another size. The outside function `gif` itself only calls MATLAB's `getframe` and `imwrite`; called directly, they gave the same number of pictures, size and time per picture as `gif`. So `gif` was not copied.
 - **What a caller from BoundedAStar will notice** (for the release notes):
