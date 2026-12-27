@@ -70,6 +70,8 @@ function allSurfels = fcn_Timespace_makeSurfelsFromFacets(timeSpacePolytopes, fi
 %   % position or by name. The plot draws all triangles in one patch, and no
 %   % longer uses random colors, which changed the random numbers a caller
 %   % got afterward
+% - Fixed B009: a wall of two corners is allowed. It has no flats to cut up,
+%   % only sides
 
 % TO-DO:
 %
@@ -172,6 +174,10 @@ for ith_polytope = 1:length(timeSpacePolytopes)
     surfelsOfFlats = cell(size(flats,1),1);
     for ith_flat = 1:size(flats,1)
         corners = reshape(flats(ith_flat,:),4,[])'; % one corner per row: x y t number
+        if size(corners,1)<3 || polyarea(corners(:,1),corners(:,2))==0
+            surfelsOfFlats{ith_flat} = zeros(0,9); % a wall with no thickness has no area to cut up
+            continue;
+        end
         flatTriangulation = triangulation(polyshape(corners(:,1),corners(:,2)));
         points = flatTriangulation.Points;
         triangles = flatTriangulation.ConnectivityList; % each row: the point numbers of one triangle

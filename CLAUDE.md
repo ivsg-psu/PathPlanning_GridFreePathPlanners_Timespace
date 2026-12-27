@@ -17,7 +17,7 @@
 
 ## Purpose
 Makes moving obstacles into solid shapes in x, y and time, so that a planner can find a path past them, for IVSG's path planners. (from the request REQ_BoundedAStar_W031, 2026-12-26)
-State: a copy of Templates; its own seven functions are being moved in from BoundedAStar (W001). (from the file list)
+State: its own seven functions, `fcn_Timespace_...`, are here and tested; the README, main demo and demos are still Templates' (W002). (from the file list)
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -39,14 +39,14 @@ State: a copy of Templates; its own seven functions are being moved in from Boun
 - The libraries this repo needs: `dependencies.json`. (from script_demo_Templates.m:119-121)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
-- Units UNCONFIRMED, waiting on Sean (Q003): the functions' inputs name none; their plot labels say km and min. (from the seven functions in BoundedAStar)
+- Units UNCONFIRMED, waiting on Sean (Q003): the functions take any units as long as all inputs agree (draft); in BoundedAStar their plot labels said km and min. (from the seven functions)
 - A point is x, y, t (time is the third axis); a corner of an obstacle has its number in a fourth column, the same number at every time. (from `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons.m`:36-38, in BoundedAStar)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - BoundedAStar (read only from here): where the seven functions come from. Its studies call them, so it installs this repo's releases later. (from REQ_BoundedAStar_W031)
 - VGraph: is to get `fcn_Visibility_3dGraphGlobal`, which calls `interpolatePolytopesInTime`, so it will need this repo. (from BoundedAStar's `Documentation_BoundedAStar_functionMoves.md`:164)
-- MapGen: makes maps of obstacles; the moved code used it for one plot and in tests (Q007). (from the seven functions in BoundedAStar)
+- MapGen: makes maps of obstacles that these functions take. Not installed or needed here (draft, Q007). (from the seven functions)
 
 ## Glossary
 - timespace: the space of x, y and time; a moving flat obstacle is a solid shape in it. (from BoundedAStar's README3D.md)
@@ -57,4 +57,5 @@ State: a copy of Templates; its own seven functions are being moved in from Boun
 ## Gotchas
 - A demo run from the menu saves `Data/answersSoFar_Templates_demo.mat` (git-ignored). (from script_demo_Templates.m:241, Functions/fcn_Templates_demoMenu.m:651)
 - The release check, and any demo run once `dependencies.json` lists a library, downloads into `Utilities/` and can replace `Installer/fcn_DebugTools_autoInstallRepos.m`. (from script_demo_Templates.m:175-182, Installer/fcn_DebugTools_autoInstallRepos.m:1261, :1625)
+- `Data/baseline_BoundedAStar_2026_12_26.mat` is a record of the old results, faults included: never remake it to make a test pass. (from Data/README_DATA.md)
 - `fcn_INTERNAL_clearUtilitiesFromPathAndFolders` deletes `Utilities/`; its call is switched off by `if 1==0`. (from script_demo_Templates.m:150-152, :290)

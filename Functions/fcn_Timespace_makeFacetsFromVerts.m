@@ -76,6 +76,7 @@ function timeSpacePolytopes = fcn_Timespace_makeFacetsFromVerts(timeSpacePolytop
 % - Function template v1.2: input checks with their own error IDs; FigNum by
 %   % position or by name. The plot no longer uses random colors, which
 %   % changed the random numbers a caller got afterward
+% - Fixed B006: the flats follow the corner numbers, not the order of the rows
 
 % TO-DO:
 %
@@ -192,7 +193,7 @@ for ith_polytope = 1:length(timeSpacePolytopes)
     ith_side = 0;
 
     for ith_time = 1:numTimes
-        theseVertices = vertices(vertices(:,3)==uniqueTimes(ith_time),:);
+        theseVertices = sortrows(vertices(vertices(:,3)==uniqueTimes(ith_time),:),4); % in order of corner number
         flats(ith_time,:) = reshape(theseVertices.',1,[]); % all corners on one row
 
         if ith_time>1

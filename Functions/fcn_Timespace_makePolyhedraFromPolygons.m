@@ -78,6 +78,9 @@ function timeSpacePolytopes = fcn_Timespace_makePolyhedraFromPolygons(polytopes,
 % - Function template v1.2: input checks with their own error IDs; FigNum by
 %   % position or by name. The outlines are drawn with MATLAB's own plot, so
 %   % MapGen is not needed
+% - Fixed B005: no obstacle moves farther than maxTranslationDistance. Before,
+%   % it could be 1.41 times as far
+% - A map with no obstacles gives an empty result, not an error
 
 % TO-DO:
 %
@@ -184,6 +187,13 @@ for ith_polytope = 1:length(polytopes)
     % How far this obstacle moves in x and in y. rand is between 0 and 1, so
     % 2*(rand-0.5) is between -1 and 1: a random size and direction
     translationXY = 2*[(rand-0.5)*maxTranslationDistance (rand-0.5)*maxTranslationDistance];
+
+    % x and y are each within the limit, but together they can be up to 1.41
+    % times it: shorten such a motion to the limit, in the same direction
+    distance = norm(translationXY);
+    if distance>maxTranslationDistance
+        translationXY = translationXY*maxTranslationDistance/distance;
+    end
 
     % The corners at time 0, then the same corners, moved, at the final time
     cornersX = polytopes(ith_polytope).xv(:);

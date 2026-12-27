@@ -18,7 +18,9 @@ function routeDense = fcn_Timespace_interpolateRouteSpatially(route, spacing, fi
 %      columns x and y. More columns, such as a point number, are allowed
 %      and not used.
 %
-%      spacing: the desired distance between neighboring points
+%      spacing: the largest distance wanted between neighboring points. Each
+%      straight piece is divided evenly, so its gaps are this long or a
+%      little shorter.
 %
 %     (OPTIONAL INPUTS)
 %
@@ -66,6 +68,11 @@ function routeDense = fcn_Timespace_interpolateRouteSpatially(route, spacing, fi
 %   % fcn_BoundedAStar_interpolateRouteSpatially
 % - Function template v1.2: input checks with their own error IDs, so
 %   % DebugTools is not needed; FigNum by position or by name
+% - Fixed B003: no gap is longer than the spacing, and the start point is
+%   % always kept. Before, each piece had one gap too few. So the function
+%   % gives more points than it did in BoundedAStar
+% - Fixed B004: a route may pass a point twice. Before, the second visit was
+%   % left out, so a closed route did not close
 
 % TO-DO:
 %
@@ -163,21 +170,21 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 routeXY = route(:,1:2);
-routePieces = cell(size(routeXY,1)-1,1);
+routeDense = routeXY(1,:);
 for ith_piece = 1:size(routeXY,1)-1
     pieceStart = routeXY(ith_piece,:);
     pieceEnd   = routeXY(ith_piece+1,:);
-    numPoints = norm(pieceEnd-pieceStart)/spacing;
-    if pieceStart(1)~=pieceEnd(1)
-        denseX = linspace(pieceStart(1),pieceEnd(1),numPoints)';
-        denseY = interp1([pieceStart(1) pieceEnd(1)],[pieceStart(2) pieceEnd(2)],denseX);
-    else
-        denseY = linspace(pieceStart(2),pieceEnd(2),numPoints)';
-        denseX = interp1([pieceStart(2) pieceEnd(2)],[pieceStart(1) pieceEnd(1)],denseY);
+    pieceLength = norm(pieceEnd-pieceStart);
+    if pieceLength==0
+        continue; % the same point twice in a row is used once
     end
-    routePieces{ith_piece} = [denseX denseY];
+
+    % Enough equal gaps that none is longer than the spacing. The small
+    % number keeps rounding from adding a gap when the spacing fits exactly
+    numGaps = max(1, ceil(pieceLength/spacing - 1e-9));
+    fractions = (1:numGaps-1)'/numGaps;
+    routeDense = [routeDense; pieceStart+fractions.*(pieceEnd-pieceStart); pieceEnd]; %#ok<AGROW>
 end
-routeDense = unique(vertcat(routePieces{:}),'stable','rows');
 
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

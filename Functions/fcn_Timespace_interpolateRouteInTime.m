@@ -68,6 +68,10 @@ function routeDense = fcn_Timespace_interpolateRouteInTime(route, dt, figNum, op
 %   % fcn_BoundedAStar_interpolateRouteInTime
 % - Function template v1.2: input checks with their own error IDs; FigNum by
 %   % position or by name
+% - Fixed B001: the route keeps its last point when dt does not divide the
+%   % last stretch, and a route of one point is returned as it is
+% - Fixed B002: a route in two places at one time is an error. Before, the
+%   % whole route was put at its first point
 
 % TO-DO:
 %
@@ -137,6 +141,10 @@ if 0==flag_max_speed
             error('Timespace:interpolateRouteInTime:badRoute', ...
                 'route must hold finite numbers, one point per row, with the columns x, y and time.');
         end
+        differentPoints = unique(route(:,1:3),'rows');
+        if length(unique(differentPoints(:,3)))<size(differentPoints,1)
+            error('Timespace:interpolateRouteInTime:twoPlacesAtOneTime', 'The route is in two places at one time.');
+        end
         if ~isnumeric(dt) || ~isscalar(dt) || ~isfinite(dt) || dt<=0
             error('Timespace:interpolateRouteInTime:badTimeStep', 'dt must be one number above 0.');
         end
@@ -164,20 +172,23 @@ end
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Every dt from each point's time to the next
-uniqueTimes = unique(route(:,3));
-denseTimes = [];
+% The points in order of time, each once
+routeXYT = sortrows(unique(route(:,1:3),'rows'),3);
+
+% Every dt from each point's time to the next, and the times of the points
+% themselves: dt may not divide the last stretch
+uniqueTimes = unique(routeXYT(:,3));
+denseTimes = uniqueTimes;
 for ith_time = 2:length(uniqueTimes)
     denseTimes = [denseTimes; (uniqueTimes(ith_time-1):dt:uniqueTimes(ith_time))']; %#ok<AGROW>
 end
 denseTimes = unique(denseTimes);
 
 % Where the route is at those times, on a straight line between its points
-try
-    routeDense = [interp1(route(:,3),route(:,1:2),denseTimes) denseTimes];
-catch
-    % interpolation may fail if the route has a stationary segment
-    routeDense = [route(1,1:2).*ones(length(denseTimes),2) denseTimes];
+if size(routeXYT,1)==1
+    routeDense = routeXYT; % one point: there is nothing to add
+else
+    routeDense = [interp1(routeXYT(:,3),routeXYT(:,1:2),denseTimes) denseTimes];
 end
 
 %% Plot the results (for debugging)?
